@@ -35,7 +35,8 @@ a{color:inherit}
 /* NAV */
 nav{position:sticky;top:0;z-index:10;background:rgba(255,245,248,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
-.logo{font-family:'Fraunces',serif;font-weight:600;font-size:1.15rem;text-decoration:none}
+.logo{display:flex;align-items:center;text-decoration:none}
+.logo img{height:44px;width:auto;display:block;mix-blend-mode:multiply}
 .links{display:flex;gap:26px;list-style:none;align-items:center}
 .links a{font-size:.92rem;font-weight:500;color:var(--mauve);text-decoration:none}
 .links a:hover{color:var(--rose)}
@@ -144,7 +145,8 @@ footer{text-align:center;color:var(--mauve);font-size:.85rem;padding:36px 28px 4
 /* MOBILE */
 @media(max-width:780px){
   nav .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:10px;row-gap:6px}
-  .logo{width:100%;text-align:center}
+  .logo{width:100%;justify-content:center}
+  .logo img{height:38px}
   .links{width:100%;justify-content:space-between;gap:8px}
   .links a{font-size:.85rem}
   .links .hire{padding:6px 14px}
@@ -168,7 +170,7 @@ footer{text-align:center;color:var(--mauve);font-size:.85rem;padding:36px 28px 4
 <body>
 <nav>
   <div class="wrap">
-    <a class="logo" href="#top">Winmarie Clapano</a>
+    <a class="logo" href="#top" aria-label="Winmarie Clapano, back to top"><img src="OWVA%20Floral%20Serif%20Wordmark.png" alt="OWVA logo"/></a>
     <ul class="links">
       <li><a href="#skills">Skills</a></li>
       <li><a href="#experience">Experience</a></li>
