@@ -1,821 +1,305 @@
+
+
+Index · HTML
+Copied
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Winmarie Clapano | Virtual Assistant</title>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --cream: #F7F4EF;
-      --dark: #1C1C1A;
-      --accent: #C2593A;
-      --accent-light: #E8D5CE;
-      --muted: #7A7670;
-      --white: #FFFFFF;
-      --card: #FFFFFF;
-      --border: #E8E4DC;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'DM Sans', sans-serif;
-      background: var(--cream);
-      color: var(--dark);
-      font-size: 16px;
-      line-height: 1.7;
-      overflow-x: hidden;
-    }
-
-    /* NAV */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 20px 48px;
-      background: rgba(247, 244, 239, 0.88);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      transition: padding 0.3s;
-    }
-
-    .nav-logo {
-      font-family: 'DM Serif Display', serif;
-      font-size: 1.2rem;
-      color: var(--dark);
-      text-decoration: none;
-    }
-
-    .nav-links { display: flex; gap: 32px; list-style: none; }
-    .nav-links a {
-      font-size: 0.85rem;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--accent); }
-
-    /* HERO */
-    .hero {
-      min-height: 100vh;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-      padding: 120px 48px 80px;
-      gap: 64px;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .hero-text { opacity: 0; animation: fadeUp 0.9s ease forwards 0.2s; }
-
-    .hero-eyebrow {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: var(--accent-light);
-      padding: 6px 14px;
-      border-radius: 100px;
-      margin-bottom: 24px;
-    }
-
-    .hero h1 {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(2.8rem, 5vw, 4.2rem);
-      line-height: 1.1;
-      color: var(--dark);
-      margin-bottom: 20px;
-    }
-
-    .hero h1 em {
-      font-style: italic;
-      color: var(--accent);
-    }
-
-    .hero-sub {
-      font-size: 1.05rem;
-      color: var(--muted);
-      max-width: 420px;
-      margin-bottom: 36px;
-      font-weight: 300;
-    }
-
-    .hero-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 40px;
-    }
-
-    .tag {
-      font-size: 0.78rem;
-      font-weight: 500;
-      padding: 5px 14px;
-      border-radius: 100px;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      background: var(--white);
-      transition: all 0.2s;
-    }
-    .tag:hover { border-color: var(--accent); color: var(--accent); }
-
-    .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
-
-    .btn {
-      display: inline-block;
-      padding: 13px 28px;
-      border-radius: 6px;
-      font-size: 0.88rem;
-      font-weight: 500;
-      text-decoration: none;
-      transition: all 0.22s;
-      cursor: pointer;
-      border: none;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: var(--white);
-    }
-    .btn-primary:hover { background: #a8452a; transform: translateY(-1px); }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--dark);
-      border: 1.5px solid var(--border);
-    }
-    .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
-
-    .hero-image {
-      opacity: 0;
-      animation: fadeUp 0.9s ease forwards 0.45s;
-      position: relative;
-    }
-
-    .hero-image::before {
-      content: '';
-      position: absolute;
-      top: 24px; left: 24px;
-      right: -12px; bottom: -12px;
-      border: 2px solid var(--accent-light);
-      border-radius: 16px;
-      z-index: 0;
-    }
-
-    .hero-image img {
-      width: 100%;
-      max-width: 400px;
-      border-radius: 14px;
-      display: block;
-      position: relative;
-      z-index: 1;
-      object-fit: cover;
-      aspect-ratio: 3/4;
-    }
-
-    .availability-dot {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 0.8rem;
-      color: #2E7D32;
-      font-weight: 500;
-      margin-top: 20px;
-    }
-    .dot {
-      width: 8px; height: 8px;
-      background: #4CAF50;
-      border-radius: 50%;
-      animation: pulse 2s infinite;
-    }
-
-    /* SECTIONS */
-    section {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 80px 48px;
-    }
-
-    .section-label {
-      font-size: 0.78rem;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 12px;
-    }
-
-    .section-title {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(1.8rem, 3vw, 2.6rem);
-      line-height: 1.2;
-      color: var(--dark);
-      margin-bottom: 48px;
-    }
-
-    /* SKILLS GRID */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 20px;
-    }
-
-    .skill-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 28px 24px;
-      transition: all 0.25s;
-      opacity: 0;
-      transform: translateY(20px);
-    }
-
-    .skill-card.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .skill-card:hover {
-      border-color: var(--accent);
-      box-shadow: 0 8px 32px rgba(194, 89, 58, 0.08);
-      transform: translateY(-3px);
-    }
-
-    .skill-icon {
-      width: 40px; height: 40px;
-      background: var(--accent-light);
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 16px;
-      font-size: 1.1rem;
-    }
-
-    .skill-card h3 {
-      font-size: 0.95rem;
-      font-weight: 500;
-      margin-bottom: 8px;
-      color: var(--dark);
-    }
-
-    .skill-card p {
-      font-size: 0.83rem;
-      color: var(--muted);
-      line-height: 1.6;
-      font-weight: 300;
-    }
-
-    /* TOOLS */
-    .tools-section { background: var(--dark); border-radius: 20px; padding: 56px; margin: 0 48px; }
-    .tools-section .section-label { color: var(--accent-light); }
-    .tools-section .section-title { color: var(--white); margin-bottom: 36px; }
-
-    .tools-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .tool-pill {
-      padding: 8px 18px;
-      border-radius: 100px;
-      border: 1px solid rgba(255,255,255,0.15);
-      color: rgba(255,255,255,0.75);
-      font-size: 0.83rem;
-      font-weight: 400;
-      transition: all 0.2s;
-      cursor: default;
-    }
-    .tool-pill:hover {
-      border-color: var(--accent);
-      color: var(--white);
-      background: rgba(194, 89, 58, 0.15);
-    }
-
-    /* EXPERIENCE */
-    .experience-list { display: flex; flex-direction: column; gap: 32px; }
-
-    .exp-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 32px;
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.5s ease, transform 0.5s ease;
-    }
-
-    .exp-card.visible { opacity: 1; transform: translateY(0); }
-
-    .exp-card:hover {
-      border-color: var(--accent);
-      box-shadow: 0 8px 32px rgba(194, 89, 58, 0.06);
-    }
-
-    .exp-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
-      margin-bottom: 8px;
-      flex-wrap: wrap;
-    }
-
-    .exp-title {
-      font-weight: 500;
-      font-size: 1rem;
-      color: var(--dark);
-    }
-
-    .exp-date {
-      font-size: 0.78rem;
-      color: var(--accent);
-      font-weight: 500;
-      background: var(--accent-light);
-      padding: 4px 12px;
-      border-radius: 100px;
-      white-space: nowrap;
-    }
-
-    .exp-company {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 16px;
-    }
-
-    .exp-bullets {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .exp-bullets li {
-      font-size: 0.85rem;
-      color: var(--muted);
-      font-weight: 300;
-      padding-left: 18px;
-      position: relative;
-    }
-
-    .exp-bullets li::before {
-      content: '–';
-      position: absolute;
-      left: 0;
-      color: var(--accent);
-    }
-
-    /* WHAT I DO TABLE */
-    .services-list { display: flex; flex-direction: column; gap: 1px; }
-
-    .service-row {
-      display: grid;
-      grid-template-columns: 260px 1fr;
-      gap: 32px;
-      padding: 24px 0;
-      border-bottom: 1px solid var(--border);
-      opacity: 0;
-      transform: translateX(-12px);
-      transition: opacity 0.5s ease, transform 0.5s ease;
-      align-items: start;
-    }
-
-    .service-row.visible { opacity: 1; transform: translateX(0); }
-
-    .service-name {
-      font-weight: 500;
-      font-size: 0.9rem;
-      color: var(--dark);
-      padding-top: 2px;
-    }
-
-    .service-desc {
-      font-size: 0.88rem;
-      color: var(--muted);
-      font-weight: 300;
-    }
-
-    /* ABOUT */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 64px;
-      align-items: center;
-    }
-
-    .about-text p {
-      font-size: 1rem;
-      color: var(--muted);
-      margin-bottom: 16px;
-      font-weight: 300;
-    }
-
-    .about-highlights {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .highlight-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      padding: 18px 20px;
-      background: var(--white);
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-
-    .highlight-dot {
-      width: 8px; height: 8px;
-      background: var(--accent);
-      border-radius: 50%;
-      margin-top: 7px;
-      flex-shrink: 0;
-    }
-
-    .highlight-item p {
-      font-size: 0.88rem;
-      color: var(--dark);
-      font-weight: 400;
-    }
-
-    /* CONTACT */
-    .contact-box {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 56px;
-      text-align: center;
-      max-width: 600px;
-      margin: 0 auto;
-    }
-
-    .contact-box h2 {
-      font-family: 'DM Serif Display', serif;
-      font-size: 2rem;
-      margin-bottom: 12px;
-    }
-
-    .contact-box p {
-      color: var(--muted);
-      font-weight: 300;
-      margin-bottom: 32px;
-    }
-
-    .contact-links {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    /* FOOTER */
-    footer {
-      text-align: center;
-      padding: 32px 48px;
-      font-size: 0.8rem;
-      color: var(--muted);
-      border-top: 1px solid var(--border);
-      margin-top: 80px;
-    }
-
-    /* DIVIDER */
-    .divider {
-      height: 1px;
-      background: var(--border);
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-
-    /* ANIMATIONS */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(28px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes pulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.4); }
-      50%       { box-shadow: 0 0 0 6px rgba(76, 175, 80, 0); }
-    }
-
-    /* RESPONSIVE */
-    @media (max-width: 768px) {
-      nav { padding: 16px 24px; }
-      .nav-links { display: none; }
-      .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; gap: 40px; }
-      .hero-image { order: -1; }
-      .hero-image::before { display: none; }
-      .hero-image img { max-width: 260px; margin: 0 auto; }
-      section { padding: 60px 24px; }
-      .tools-section { margin: 0 24px; padding: 36px 24px; }
-      .about-grid { grid-template-columns: 1fr; gap: 36px; }
-      .service-row { grid-template-columns: 1fr; gap: 6px; }
-      .contact-box { padding: 36px 24px; }
-      .exp-header { flex-direction: column; }
-    }
-  </style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Winmarie Clapano | Virtual Assistant</title>
+<meta name="description" content="Virtual Assistant in the Philippines: SEO support, content, web design, ecommerce operations, customer support, and construction cost estimating."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blush:#FFF5F8;
+  --petal:#FBE4EC;
+  --baby:#F8D7E3;
+  --rose:#B93A72;
+  --rose-dark:#9A2C5C;
+  --plum:#3A2A31;
+  --mauve:#7D6670;
+  --line:#F0D3DE;
+  --white:#fff;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope',sans-serif;background:var(--blush);color:var(--plum);font-size:16px;line-height:1.7}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+ 
+/* NAV */
+nav{position:sticky;top:0;z-index:10;background:rgba(255,245,248,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font-family:'Fraunces',serif;font-weight:600;font-size:1.15rem;text-decoration:none}
+.links{display:flex;gap:26px;list-style:none;align-items:center}
+.links a{font-size:.92rem;font-weight:500;color:var(--mauve);text-decoration:none}
+.links a:hover{color:var(--rose)}
+.links .hire{background:var(--rose);color:var(--white);padding:8px 18px;border-radius:999px}
+.links .hire:hover{background:var(--rose-dark);color:var(--white)}
+ 
+/* HERO */
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center;padding:72px 0 56px}
+.hero h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(2.6rem,6vw,4.4rem);line-height:1.04;letter-spacing:-.02em;margin-bottom:22px}
+.hero .lead{font-size:1.12rem;color:var(--mauve);max-width:30em;margin-bottom:30px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+.btn{display:inline-block;padding:13px 26px;border-radius:999px;font-weight:700;font-size:.95rem;text-decoration:none;transition:background .2s,border-color .2s}
+.btn-main{background:var(--rose);color:var(--white)}
+.btn-main:hover{background:var(--rose-dark)}
+.btn-line{border:2px solid var(--baby);background:var(--white)}
+.btn-line:hover{border-color:var(--rose)}
+.avail{font-size:.9rem;color:var(--mauve)}
+.avail b{color:var(--plum)}
+.photo{position:relative;justify-self:center;width:min(100%,340px)}
+.photo::before{content:'';position:absolute;inset:18px -18px -18px 18px;background:var(--baby);border-radius:42% 58% 46% 54% / 52% 44% 56% 48%}
+.photo img{position:relative;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:28px;display:block;background:var(--petal)}
+.hero .lead,.hero h1,.btns,.avail,.photo{animation:rise .8s ease both}
+.hero .lead{animation-delay:.1s}.btns{animation-delay:.2s}.avail{animation-delay:.3s}.photo{animation-delay:.25s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+ 
+/* PROOF */
+.proof{background:var(--baby);border-radius:24px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:28px 32px;margin-bottom:24px}
+.proof div{padding:4px 12px}
+.proof strong{display:block;font-family:'Fraunces',serif;font-size:2.1rem;line-height:1.1;color:var(--rose-dark)}
+.proof span{font-size:.88rem;color:var(--plum)}
+ 
+/* SECTIONS */
+section{padding:64px 0}
+h2{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(1.8rem,3.4vw,2.5rem);line-height:1.15;letter-spacing:-.01em;margin-bottom:12px}
+.sub{color:var(--mauve);max-width:36em;margin-bottom:36px}
+ 
+/* SKILLS */
+.skill{display:grid;grid-template-columns:240px 1fr;gap:28px;padding:26px 0;border-top:1px solid var(--line)}
+.skill:last-child{border-bottom:1px solid var(--line)}
+.skill h3{font-family:'Fraunces',serif;font-weight:600;font-size:1.2rem;line-height:1.3}
+.skill p{color:var(--mauve);margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.chips li{font-size:.84rem;font-weight:500;background:var(--petal);padding:4px 13px;border-radius:999px}
+ 
+/* TOOLS */
+.tools{background:var(--plum);color:var(--blush);border-radius:28px;padding:48px 44px}
+.tools h2{color:var(--white)}
+.tools .sub{color:var(--baby);margin-bottom:24px}
+.tools ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px}
+.tools li{border:1px solid rgba(248,215,227,.35);padding:6px 16px;border-radius:999px;font-size:.9rem}
+ 
+/* EXPERIENCE */
+.timeline{border-left:3px solid var(--baby);padding-left:32px;display:flex;flex-direction:column;gap:36px}
+.job{position:relative}
+.job::before{content:'';position:absolute;left:-42px;top:7px;width:15px;height:15px;border-radius:50%;background:var(--rose);border:3px solid var(--blush)}
+.job h3{font-family:'Fraunces',serif;font-weight:600;font-size:1.25rem;line-height:1.3}
+.meta{color:var(--rose-dark);font-weight:700;font-size:.9rem;margin:2px 0 12px}
+.job ul{padding-left:18px;color:var(--mauve)}
+.job li{margin-bottom:6px}
+.job li::marker{color:var(--rose)}
+.edu{margin-top:44px;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:22px 26px}
+.edu h3{font-family:'Fraunces',serif;font-weight:600;font-size:1.15rem}
+.edu p{color:var(--mauve)}
+ 
+/* PORTFOLIO */
+.work{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.work a{display:block;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:22px;text-decoration:none;transition:border-color .2s}
+.work a:hover{border-color:var(--rose)}
+.work strong{display:block;font-family:'Fraunces',serif;font-weight:600;font-size:1.05rem;margin-bottom:4px}
+.work span{font-size:.88rem;color:var(--mauve)}
+ 
+/* CONTACT */
+.contact{background:var(--white);border:1px solid var(--line);border-radius:28px;padding:52px 40px;text-align:center}
+.contact p{color:var(--mauve);margin:0 auto 26px;max-width:30em}
+.social{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+.social a{padding:9px 20px;border-radius:999px;border:2px solid var(--baby);font-weight:600;font-size:.9rem;text-decoration:none;background:var(--blush)}
+.social a:hover{border-color:var(--rose);color:var(--rose-dark)}
+.mail{display:block;margin-top:16px;color:var(--mauve);font-size:.95rem}
+footer{text-align:center;color:var(--mauve);font-size:.85rem;padding:36px 28px 48px}
+ 
+@media(max-width:780px){
+  .links li:not(:last-child){display:none}
+  .hero{grid-template-columns:1fr;gap:40px;padding:44px 0 36px}
+  .photo{width:min(78%,300px);order:-1}
+  .proof{grid-template-columns:1fr 1fr;padding:20px}
+  .skill{grid-template-columns:1fr;gap:8px}
+  .tools{padding:34px 24px}
+  .contact{padding:36px 22px}
+  .wrap{padding:0 20px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
-
-  <!-- NAV -->
-  <nav>
-    <a href="#" class="nav-logo">Winmarie Clapano</a>
-    <ul class="nav-links">
+ 
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">Winmarie Clapano</a>
+    <ul class="links">
       <li><a href="#skills">Skills</a></li>
       <li><a href="#experience">Experience</a></li>
-      <li><a href="#services">Services</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a class="hire" href="#contact">Hire me</a></li>
     </ul>
-  </nav>
-
-  <!-- HERO -->
-  <div style="max-width:1200px;margin:0 auto;">
-    <div class="hero">
-      <div class="hero-text">
-        <span class="hero-eyebrow">Available for Remote Work</span>
-        <h1>Virtual Assistant for <em>Operations & Ecommerce</em></h1>
-        <p class="hero-sub">Detail-oriented VA based in the Philippines, specializing in operations support, project coordination, ecommerce management, and digital marketing.</p>
-        <div class="hero-tags">
-          <span class="tag">Ecommerce & Shopify</span>
-          <span class="tag">Operations Support</span>
-          <span class="tag">Project Coordination</span>
-          <span class="tag">SEO</span>
-          <span class="tag">Cost Estimation</span>
-          <span class="tag">Customer Service</span>
+  </div>
+</nav>
+ 
+<main id="top">
+  <div class="wrap">
+    <header class="hero">
+      <div>
+        <h1>I keep the work organized, on time, and answered.</h1>
+        <p class="lead">I'm Winmarie, a virtual assistant in the Philippines. I support teams with SEO and content, web design, ecommerce orders, customer support, and construction cost estimating.</p>
+        <div class="btns">
+          <a class="btn btn-main" href="#contact">Hire me</a>
+          <a class="btn btn-line" href="https://www.linkedin.com/in/winmarie-clapano-14ba7a216/" target="_blank" rel="noopener">View LinkedIn</a>
         </div>
-        <div class="hero-cta">
-          <a href="#contact" class="btn btn-primary">Get in Touch</a>
-          <a href="https://www.linkedin.com/in/winmarie-clapano-14ba7a216/" target="_blank" class="btn btn-outline">LinkedIn</a>
-        </div>
-        <div class="availability-dot">
-          <span class="dot"></span>
-          Open to work · 8AM–8PM Eastern Daylight Time
-        </div>
+        <p class="avail"><b>Open to remote work.</b> Available 9 AM to 5 PM Philippine Time.</p>
       </div>
-      <div class="hero-image">
-        <img src="./profile.jpg" alt="Winmarie Clapano" />
-      </div>
+      <div class="photo"><img src="./profile.jpg" alt="Portrait of Winmarie Clapano"/></div>
+    </header>
+ 
+    <div class="proof" aria-label="Highlights">
+      <div><strong>100%</strong><span>of customer emails answered within 24 hours, over 12 months</span></div>
+      <div><strong>40+</strong><span>blog posts published across 8 content categories</span></div>
+      <div><strong>15+</strong><span>platforms used to distribute content</span></div>
+      <div><strong>5</strong><span>construction projects supported with estimates and bids</span></div>
     </div>
   </div>
-
-  <div class="divider"></div>
-
-  <!-- SKILLS -->
+ 
   <section id="skills">
-    <p class="section-label">What I Bring</p>
-    <h2 class="section-title">Skills & Expertise</h2>
-    <div class="skills-grid">
-      <div class="skill-card">
-        <div class="skill-icon">📦</div>
-        <h3>Ecommerce & Customer Support</h3>
-        <p>End-to-end Shopify order fulfillment, shipping label creation, order tracking, refunds, exchanges, order exception handling, and escalation management.</p>
+    <div class="wrap">
+      <h2>What I can do for your team</h2>
+      <p class="sub">Five areas I work in, with the tools I use for each.</p>
+ 
+      <div class="skill">
+        <h3>SEO and content</h3>
+        <div>
+          <p>Keyword research, writing and rewriting website content, on-page and off-page optimization, and link building through outreach.</p>
+          <ul class="chips"><li>Keyword research</li><li>Blog and web copy</li><li>On-page SEO</li><li>Off-page SEO</li><li>Competitor analysis</li><li>Content calendars</li></ul>
+        </div>
       </div>
-      <div class="skill-card">
-        <div class="skill-icon">🗂</div>
-        <h3>Project & Operations Support</h3>
-        <p>Project documentation management, scheduling, workflow tracking, submittal & admin support, progress monitoring, and cross-team communication.</p>
+ 
+      <div class="skill">
+        <h3>Web design</h3>
+        <div>
+          <p>Building and updating pages with clean structure, metadata, and internal links.</p>
+          <ul class="chips"><li>Wix</li><li>Divi</li><li>WordPress</li><li>Landing pages</li></ul>
+        </div>
       </div>
-      <div class="skill-card">
-        <div class="skill-icon">🧮</div>
-        <h3>Estimating & Cost Support</h3>
-        <p>Material & product cost estimation, vendor & pricing research, bid preparation, bidding document support, cost comparison, and data organization for estimates.</p>
+ 
+      <div class="skill">
+        <h3>Ecommerce and customer support</h3>
+        <div>
+          <p>Order monitoring, adjustments and refunds by company policy, inbox management, and clear written replies.</p>
+          <ul class="chips"><li>Shopify</li><li>Order processing</li><li>Refunds and adjustments</li><li>Email support</li><li>Klaviyo</li></ul>
+        </div>
       </div>
-      <div class="skill-card">
-        <div class="skill-icon">🔍</div>
-        <h3>SEO Support</h3>
-        <p>Keyword research, on-page optimization, content writing, technical site fixes, internal linking, and performance tracking via Google Search Console.</p>
+ 
+      <div class="skill">
+        <h3>Estimating and project support</h3>
+        <div>
+          <p>Material and labor cost estimates, quantity takeoffs, vendor quote comparison, scope of work documents, and bid packages.</p>
+          <ul class="chips"><li>Cost estimation</li><li>Quantity takeoffs</li><li>Vendor quotes</li><li>Bid packages</li><li>Project documentation</li></ul>
+        </div>
       </div>
-      <div class="skill-card">
-        <div class="skill-icon">📊</div>
-        <h3>Data & Operations Management</h3>
-        <p>Process optimization, data monitoring & reporting, internal documentation systems, quality control, and accuracy checks.</p>
-      </div>
-      <div class="skill-card">
-        <div class="skill-icon">✍️</div>
-        <h3>Content & Social Media</h3>
-        <p>Writing and editing website content, product pages, blog posts, scheduling social media posts, inbox management, and engagement tracking.</p>
+ 
+      <div class="skill">
+        <h3>Operations and data</h3>
+        <div>
+          <p>Task coordination, SOPs, tracking systems that flag delays early, and internal reports that help teams decide.</p>
+          <ul class="chips"><li>SOP writing</li><li>Task coordination</li><li>Tracking sheets</li><li>Reporting</li><li>Social media scheduling</li></ul>
+        </div>
       </div>
     </div>
   </section>
-
-  <!-- TOOLS -->
-  <div class="tools-section">
-    <p class="section-label">Tech Stack</p>
-    <h2 class="section-title">Tools I Work With</h2>
-    <div class="tools-list">
-      <span class="tool-pill">Shopify</span>
-      <span class="tool-pill">Microsoft Excel</span>
-      <span class="tool-pill">Google Sheets</span>
-      <span class="tool-pill">Google Search Console</span>
-      <span class="tool-pill">Trello</span>
-      <span class="tool-pill">Asana</span>
-      <span class="tool-pill">Slack</span>
-      <span class="tool-pill">Gmail</span>
-      <span class="tool-pill">Google Suite</span>
-      <span class="tool-pill">Microsoft Word</span>
-      <span class="tool-pill">Microsoft PowerPoint</span>
-      <span class="tool-pill">WordPress</span>
-      <span class="tool-pill">Canva</span>
-      <span class="tool-pill">CRM (Salesforce / Sage-adaptable)</span>
+ 
+  <div class="wrap">
+    <div class="tools">
+      <h2>Tools I use</h2>
+      <p class="sub">Day to day, I work in these.</p>
+      <ul>
+        <li>Semrush</li><li>WordPress</li><li>Divi</li><li>Wix</li><li>Yoast SEO</li><li>Shopify</li><li>Klaviyo</li>
+        <li>ChatGPT</li><li>Gemini</li><li>Claude</li><li>Microsoft Excel</li><li>Google Sheets, Docs, Drive</li>
+        <li>Microsoft Word and PowerPoint</li><li>Trello</li><li>Asana</li><li>Slack</li><li>Gmail</li><li>Photoshop</li><li>Basic CRM</li>
+      </ul>
     </div>
   </div>
-
-  <!-- EXPERIENCE -->
+ 
   <section id="experience">
-    <p class="section-label">Work History</p>
-    <h2 class="section-title">Professional Experience</h2>
-    <div class="experience-list">
-
-      <div class="exp-card">
-        <div class="exp-header">
-          <span class="exp-title">Business Operations & Customer Support VA</span>
-          <span class="exp-date">Aug 2025 – Present</span>
+    <div class="wrap">
+      <h2>Experience</h2>
+      <p class="sub">Two and a half years in SEO support, two years in customer support and operations, and construction support before that.</p>
+ 
+      <div class="timeline">
+        <div class="job">
+          <h3>Business Operations and Customer Support Virtual Assistant</h3>
+          <p class="meta">Tugas Virtual Solutions | Independent contractor | Aug 2025 to Dec 2026</p>
+          <ul>
+            <li>Monitored production and order status for an ecommerce client and processed orders, adjustments, and refunds by company policy.</li>
+            <li>Managed the customer email inbox with a 100% response rate within 24 hours over 12 months.</li>
+            <li>Wrote SOPs for production processes and customer support responses.</li>
+            <li>Built Google Sheets trackers that flag order delays early, and prepared internal reports in Google Docs.</li>
+          </ul>
         </div>
-        <p class="exp-company">Ecommerce Company · Remote</p>
-        <ul class="exp-bullets">
-          <li>Managed end-to-end customer service via Shopify and Gmail — order processing, adjustments, refunds, and exchanges with high accuracy and fast turnaround.</li>
-          <li>Coordinated daily task workflows using Trello/Asana and Slack, ensuring clear cross-team communication and on-time task completion.</li>
-          <li>Built and maintained structured tracking systems in Google Sheets to monitor order data, flag inconsistencies, and surface delays early.</li>
-          <li>Prepared internal reports and documentation to improve operational visibility and support business decision-making.</li>
-          <li>Assisted in coordinating product production timelines and syncing updates across fulfillment workflows.</li>
-          <li>Managed brand social media inbox, scheduled content, and tracked engagement.</li>
-          <li>Supported SEO tasks including product description optimization to improve organic visibility.</li>
-        </ul>
-      </div>
-
-      <div class="exp-card">
-        <div class="exp-header">
-          <span class="exp-title">SEO & Digital Operations Assistant</span>
-          <span class="exp-date">Jan 2024 – Aug 2025</span>
+        <div class="job">
+          <h3>SEO and Digital Operations Assistant</h3>
+          <p class="meta">Tugas Virtual Solutions | Independent contractor | Jan 2024 to Aug 2025</p>
+          <ul>
+            <li>Handled SEO for a client website: keyword research, content writing, and on-page and off-page optimization.</li>
+            <li>Published 40+ blog posts across 8 categories and distributed content across 15+ platforms.</li>
+            <li>Earned backlinks through HARO outreach, with live verifiable links.</li>
+            <li>Wrote and edited product pages, blog posts, and landing pages.</li>
+          </ul>
         </div>
-        <p class="exp-company">Tugas Virtual Solutions · Iligan City, Philippines</p>
-        <ul class="exp-bullets">
-          <li>Managed full-cycle SEO operations — keyword research, content writing, technical fixes, and performance monitoring.</li>
-          <li>Wrote and edited website content including product pages, blog posts, and landing pages to improve search relevance.</li>
-          <li>Built and updated web pages ensuring proper metadata, heading structure, and internal linking.</li>
-          <li>Resolved technical site issues such as crawl errors, broken links, and indexing gaps.</li>
-          <li>Tracked rankings and traffic via Google Search Console and prepared regular performance reports.</li>
-          <li>Collaborated with team members to align digital operations with overall business goals.</li>
-        </ul>
-      </div>
-
-      <div class="exp-card">
-        <div class="exp-header">
-          <span class="exp-title">Project & Cost Estimation Assistant</span>
-          <span class="exp-date">2023 – 2024</span>
+        <div class="job">
+          <h3>Project and Cost Estimation Assistant</h3>
+          <p class="meta">Construction Company, on-site | 2023 to 2024</p>
+          <ul>
+            <li>Supported cost estimates on 5 residential and commercial projects, from material and labor data to budgets and bids.</li>
+            <li>Performed quantity takeoffs and compared quotes from 5 to 8 local vendors per project.</li>
+            <li>Assembled bid packages with cost breakdowns, takeoffs, vendor quotes, and scope of work documents.</li>
+          </ul>
         </div>
-        <p class="exp-company">Construction Company · Remote / Hybrid</p>
-        <ul class="exp-bullets">
-          <li>Supported cost estimation for residential and commercial construction projects — material and labor cost data for planning and budgeting.</li>
-          <li>Performed material and quantity takeoffs to support accurate bid preparation.</li>
-          <li>Assembled bid packages by compiling cost breakdowns, takeoffs, and vendor quotes into submission-ready formats.</li>
-          <li>Gathered supplier pricing through research and outreach, ensuring estimates reflected current market rates.</li>
-          <li>Compared costs across multiple vendors and scenarios to support management decisions.</li>
-          <li>Maintained clean, accurate cost records in Microsoft Excel and Google Sheets.</li>
-          <li>Created summary cost reports for project managers, consolidating estimate data for review and approval.</li>
-        </ul>
       </div>
-
-    </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <!-- SERVICES -->
-  <section id="services">
-    <p class="section-label">What I Do</p>
-    <h2 class="section-title">Services</h2>
-    <div class="services-list">
-      <div class="service-row">
-        <span class="service-name">Ecommerce Operations</span>
-        <span class="service-desc">End-to-end Shopify order management — processing, fulfillment coordination, tracking, refunds, exchanges, and exception handling.</span>
-      </div>
-      <div class="service-row">
-        <span class="service-name">Project & Operations Support</span>
-        <span class="service-desc">Scheduling, workflow tracking, documentation management, progress monitoring, and cross-team coordination via Trello or Asana.</span>
-      </div>
-      <div class="service-row">
-        <span class="service-name">Cost Estimation Assistance</span>
-        <span class="service-desc">Material takeoffs, vendor pricing research, bid package preparation, cost comparison analysis, and budget tracking in Excel or Google Sheets.</span>
-      </div>
-      <div class="service-row">
-        <span class="service-name">SEO Support</span>
-        <span class="service-desc">Keyword research, on-page optimization, content writing, metadata, internal linking, technical fixes, and performance reporting via Google Search Console.</span>
-      </div>
-      <div class="service-row">
-        <span class="service-name">Customer Service</span>
-        <span class="service-desc">Responding to inquiries, managing client communication, resolving issues, and ensuring satisfaction throughout the project lifecycle.</span>
-      </div>
-      <div class="service-row">
-        <span class="service-name">Data Tracking & Reporting</span>
-        <span class="service-desc">Building structured tracking systems, compiling performance reports, and maintaining accurate records for operational visibility.</span>
-      </div>
-      <div class="service-row">
-        <span class="service-name">Administrative Support</span>
-        <span class="service-desc">Calendar management, data entry, email correspondence, file organization, and general remote admin tasks.</span>
+ 
+      <div class="edu">
+        <h3>BS Civil Engineering</h3>
+        <p>St. Peter's College, graduated 2022</p>
       </div>
     </div>
   </section>
-
-  <div class="divider"></div>
-
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="about-grid">
-      <div class="about-text">
-        <p class="section-label">About Me</p>
-        <h2 class="section-title" style="margin-bottom:24px;">Hi, I'm Winmarie</h2>
-        <p>I'm a detail-oriented Virtual Assistant based in Iligan City, Philippines, with experience in operations support, project coordination, ecommerce management, and cost estimation assistance.</p>
-        <p>I help teams stay organized, on schedule, and consistently producing work that performs — from order fulfillment and customer service to SEO, data tracking, and bid preparation.</p>
-        <p>I thrive in fast-paced environments, take full ownership of my tasks, and work well with minimal supervision.</p>
-      </div>
-      <div class="about-highlights">
-        <div class="highlight-item">
-          <span class="highlight-dot"></span>
-          <p>Self-starter who manages workload independently without micromanagement</p>
-        </div>
-        <div class="highlight-item">
-          <span class="highlight-dot"></span>
-          <p>Detail-oriented — builds accurate tracking systems and catches errors before they escalate</p>
-        </div>
-        <div class="highlight-item">
-          <span class="highlight-dot"></span>
-          <p>Reliable with consistent output, met deadlines, and clear communication</p>
-        </div>
-        <div class="highlight-item">
-          <span class="highlight-dot"></span>
-          <p>Remote-ready with stable internet and available during Eastern Time hours</p>
-        </div>
+ 
+  <section id="portfolio">
+    <div class="wrap">
+      <h2>Creative samples</h2>
+      <p class="sub">Photo and video editing from client-provided raw footage, plus Photoshop design work.</p>
+      <div class="work">
+        <a href="https://www.youtube.com/watch?v=q0rzbmWMKjs" target="_blank" rel="noopener"><strong>Video edit 1</strong><span>Watch on YouTube</span></a>
+        <a href="https://www.youtube.com/watch?v=8afwhmkim2E&t=1s" target="_blank" rel="noopener"><strong>Video edit 2</strong><span>Watch on YouTube</span></a>
+        <a href="https://www.youtube.com/watch?v=erY-4W5LgbE&t=3s" target="_blank" rel="noopener"><strong>Video edit 3</strong><span>Watch on YouTube</span></a>
+        <a href="https://yt3.googleusercontent.com/Ojl84Bw4sdoc9-TIwbDNkTAObFw3YUVmYmA50u8Xf55G5cI63btx9qTUMMceDOUhONPb8lai=w1060-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj" target="_blank" rel="noopener"><strong>YouTube channel banner</strong><span>Made in Photoshop</span></a>
+        <a href="https://prnt.sc/sklrPu-qo0IR" target="_blank" rel="noopener"><strong>Sample book cover</strong><span>Made in Photoshop</span></a>
       </div>
     </div>
   </section>
-
-  <!-- CONTACT -->
+ 
   <section id="contact">
-    <div class="contact-box">
-      <h2>Let's Work Together</h2>
-      <p>Open to part-time and full-time remote VA opportunities, especially in operations, ecommerce, project support, and digital marketing.</p>
-      <div class="contact-links">
-        <a href="https://www.linkedin.com/in/winmarie-clapano-14ba7a216/" target="_blank" class="btn btn-primary">Connect on LinkedIn</a>
-        <a href="https://github.com/clapanowinmarie/VA-Portfolio" target="_blank" class="btn btn-primary">View GitHub Portfolio</a>
-        <a href="mailto:clapanowinmarie.180182@gmail.com" class="btn btn-primary">Send me an Email</a>
+    <div class="wrap">
+      <div class="contact">
+        <h2>Let's work together</h2>
+        <p>I'm open to part-time and full-time remote roles. Send a message and I'll reply within 24 hours.</p>
+        <a class="btn btn-main" href="mailto:clapanowinmarie.180182@gmail.com">Email me</a>
+        <a class="mail" href="mailto:clapanowinmarie.180182@gmail.com">clapanowinmarie.180182@gmail.com</a>
+        <div class="social" role="list" aria-label="Social media">
+          <a href="https://www.linkedin.com/in/winmarie-clapano-14ba7a216/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://www.fiverr.com/s/yvkG8vV" target="_blank" rel="noopener">Fiverr</a>
+          <a href="https://www.facebook.com/share/1A3JTf2KUD/" target="_blank" rel="noopener">Facebook</a>
+        </div>
       </div>
     </div>
   </section>
-
-  <footer>
-    <p>Winmarie Clapano · Virtual Assistant · Iligan City, Philippines · Available 8AM–8PM Eastern Daylight Time</p>
-  </footer>
-
-  <script>
-    // Scroll-triggered animations
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          setTimeout(() => {
-            entry.target.classList.add('visible');
-          }, entry.target.dataset.delay || 0);
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll('.skill-card').forEach((el, i) => {
-      el.dataset.delay = i * 80;
-      observer.observe(el);
-    });
-
-    document.querySelectorAll('.service-row').forEach((el, i) => {
-      el.dataset.delay = i * 60;
-      observer.observe(el);
-    });
-
-    document.querySelectorAll('.exp-card').forEach((el, i) => {
-      el.dataset.delay = i * 100;
-      observer.observe(el);
-    });
-
-    // Nav shrink on scroll
-    window.addEventListener('scroll', () => {
-      document.querySelector('nav').style.padding =
-        window.scrollY > 50 ? '14px 48px' : '20px 48px';
-    });
-  </script>
-
+</main>
+ 
+<footer>Winmarie Clapano | Iligan City, Philippines | Available 9 AM to 5 PM Philippine Time</footer>
+ 
 </body>
 </html>
