@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet"/>
+
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -77,8 +78,32 @@ h2{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(1.8rem,3.4vw,2.5
 .skill:last-child{border-bottom:1px solid var(--line)}
 .skill h3{font-family:'Fraunces',serif;font-weight:600;font-size:1.2rem;line-height:1.3}
 .skill p{color:var(--mauve);margin-bottom:10px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
-.chips li{font-size:.84rem;font-weight:500;background:var(--petal);padding:4px 13px;border-radius:999px}
+
+/* TWO-COLUMN SKILL LIST */
+.chips{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  column-gap:24px;
+  row-gap:9px;
+  list-style:none;
+}
+.chips li{
+  position:relative;
+  padding:0 0 0 18px;
+  font-size:.88rem;
+  font-weight:500;
+  color:var(--plum);
+  background:transparent;
+  border:0;
+  border-radius:0;
+}
+.chips li::before{
+  content:"✓";
+  position:absolute;
+  left:0;
+  color:var(--rose);
+  font-weight:700;
+}
 
 /* TOOLS */
 .tools{background:var(--plum);color:var(--blush);border-radius:28px;padding:48px 44px}
@@ -116,6 +141,7 @@ h2{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(1.8rem,3.4vw,2.5
 .mail{display:block;margin-top:16px;color:var(--mauve);font-size:.95rem}
 footer{text-align:center;color:var(--mauve);font-size:.85rem;padding:36px 28px 48px}
 
+/* MOBILE */
 @media(max-width:780px){
   nav .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:10px;row-gap:6px}
   .logo{width:100%;text-align:center}
@@ -126,15 +152,20 @@ footer{text-align:center;color:var(--mauve);font-size:.85rem;padding:36px 28px 4
   .photo{width:min(78%,300px);order:-1}
   .proof{grid-template-columns:1fr 1fr;padding:20px}
   .skill{grid-template-columns:1fr;gap:8px}
+  .chips{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;row-gap:10px}
   .tools{padding:34px 24px}
   .contact{padding:36px 22px}
   .wrap{padding:0 20px}
 }
+@media(max-width:420px){
+  .chips{column-gap:10px}
+  .chips li{font-size:.82rem}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
-<body>
 
+<body>
 <nav>
   <div class="wrap">
     <a class="logo" href="#top">Winmarie Clapano</a>
@@ -179,7 +210,12 @@ footer{text-align:center;color:var(--mauve);font-size:.85rem;padding:36px 28px 4
         <h3>SEO and content</h3>
         <div>
           <p>Keyword research, writing and rewriting website content, on-page and off-page optimization, and link building through outreach.</p>
-          <ul class="chips"><li>Keyword research</li><li>Blog and web copy</li><li>On-page SEO</li><li>Off-page SEO</li><li>Competitor analysis</li><li>Content calendars</li></ul>
+          <ul class="chips">
+            <li>Keyword research</li><li>Competitor analysis</li>
+            <li>Blog and web copy</li><li>Content calendars</li>
+            <li>On-page SEO</li><li>Web design</li>
+            <li>Off-page SEO</li><li>Social media distribution</li>
+          </ul>
         </div>
       </div>
 
@@ -187,7 +223,10 @@ footer{text-align:center;color:var(--mauve);font-size:.85rem;padding:36px 28px 4
         <h3>Web design</h3>
         <div>
           <p>Building and updating pages with clean structure, metadata, and internal links.</p>
-          <ul class="chips"><li>Wix</li><li>Divi</li><li>WordPress</li><li>Landing pages</li></ul>
+          <ul class="chips">
+            <li>Wix</li><li>Divi</li>
+            <li>WordPress</li><li>Landing pages</li>
+          </ul>
         </div>
       </div>
 
@@ -195,7 +234,11 @@ footer{text-align:center;color:var(--mauve);font-size:.85rem;padding:36px 28px 4
         <h3>Ecommerce and customer support</h3>
         <div>
           <p>Order monitoring, adjustments and refunds by company policy, inbox management, and clear written replies.</p>
-          <ul class="chips"><li>Shopify</li><li>Order processing</li><li>Refunds and adjustments</li><li>Email support</li><li>Klaviyo</li></ul>
+          <ul class="chips">
+            <li>Shopify</li><li>Order processing</li>
+            <li>Refunds and adjustments</li><li>Email support</li>
+            <li>Klaviyo</li>
+          </ul>
         </div>
       </div>
 
@@ -203,7 +246,11 @@ footer{text-align:center;color:var(--mauve);font-size:.85rem;padding:36px 28px 4
         <h3>Estimating and project support</h3>
         <div>
           <p>Material and labor cost estimates, quantity takeoffs, vendor quote comparison, scope of work documents, and bid packages.</p>
-          <ul class="chips"><li>Cost estimation</li><li>Quantity takeoffs</li><li>Vendor quotes</li><li>Bid packages</li><li>Project documentation</li></ul>
+          <ul class="chips">
+            <li>Cost estimation</li><li>Quantity takeoffs</li>
+            <li>Vendor quotes</li><li>Bid packages</li>
+            <li>Project documentation</li>
+          </ul>
         </div>
       </div>
 
@@ -211,7 +258,11 @@ footer{text-align:center;color:var(--mauve);font-size:.85rem;padding:36px 28px 4
         <h3>Operations and data</h3>
         <div>
           <p>Task coordination, SOPs, tracking systems that flag delays early, and internal reports that help teams decide.</p>
-          <ul class="chips"><li>SOP writing</li><li>Task coordination</li><li>Tracking sheets</li><li>Reporting</li><li>Social media scheduling</li></ul>
+          <ul class="chips">
+            <li>SOP writing</li><li>Task coordination</li>
+            <li>Tracking sheets</li><li>Reporting</li>
+            <li>Social media scheduling</li>
+          </ul>
         </div>
       </div>
     </div>
@@ -281,8 +332,8 @@ footer{text-align:center;color:var(--mauve);font-size:.85rem;padding:36px 28px 4
       <p class="sub">Photo and video editing from client-provided raw footage, plus Photoshop design work.</p>
       <div class="work">
         <a href="https://www.youtube.com/watch?v=q0rzbmWMKjs" target="_blank" rel="noopener"><strong>Video edit 1</strong><span>Watch on YouTube</span></a>
-        <a href="https://www.youtube.com/watch?v=8afwhmkim2E&t=1s" target="_blank" rel="noopener"><strong>Video edit 2</strong><span>Watch on YouTube</span></a>
-        <a href="https://www.youtube.com/watch?v=erY-4W5LgbE&t=3s" target="_blank" rel="noopener"><strong>Video edit 3</strong><span>Watch on YouTube</span></a>
+        <a href="https://www.youtube.com/watch?v=8afwhmkim2E&amp;t=1s" target="_blank" rel="noopener"><strong>Video edit 2</strong><span>Watch on YouTube</span></a>
+        <a href="https://www.youtube.com/watch?v=erY-4W5LgbE&amp;t=3s" target="_blank" rel="noopener"><strong>Video edit 3</strong><span>Watch on YouTube</span></a>
         <a href="https://yt3.googleusercontent.com/Ojl84Bw4sdoc9-TIwbDNkTAObFw3YUVmYmA50u8Xf55G5cI63btx9qTUMMceDOUhONPb8lai=w1060-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj" target="_blank" rel="noopener"><strong>YouTube channel banner</strong><span>Made in Photoshop</span></a>
         <a href="https://prnt.sc/sklrPu-qo0IR" target="_blank" rel="noopener"><strong>Sample book cover</strong><span>Made in Photoshop</span></a>
       </div>
@@ -308,6 +359,5 @@ footer{text-align:center;color:var(--mauve);font-size:.85rem;padding:36px 28px 4
 </main>
 
 <footer>Winmarie Clapano | Iligan City, Philippines | Available 9 AM to 5 PM Philippine Time</footer>
-
 </body>
-      </html>
+</html>
