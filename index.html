@@ -1,237 +1,1408 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Winmarie Clapano | Virtual Assistant</title>
+<meta name="description" content="Virtual Assistant in the Philippines: SEO support, content, web design, ecommerce operations, customer support, and construction cost estimating."/>
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌸%3C/text%3E%3C/svg%3E"/>
+
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Winmarie Clapano | Virtual Assistant"/>
+<meta property="og:description" content="SEO support, content, web design, ecommerce operations, customer support, and construction cost estimating."/>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet"/>
+
 <style>
+*,*::before,*::after {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+:root {
+  --blush:#FFF5F8;
+  --petal:#FBE4EC;
+  --baby:#F8D7E3;
+  --rose:#B93A72;
+  --rose-dark:#9A2C5C;
+  --plum:#3A2A31;
+  --mauve:#7D6670;
+  --line:#F0D3DE;
+  --white:#fff;
+}
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:96px;
+}
+
+body {
+  font-family:'Manrope',sans-serif;
+  background:var(--blush);
+  color:var(--plum);
+  font-size:16px;
+  line-height:1.7;
+}
+
+a {
+  color:inherit;
+}
+
+:focus-visible {
+  outline:3px solid var(--rose);
+  outline-offset:3px;
+  border-radius:4px;
+}
+
+.wrap {
+  max-width:1040px;
+  margin:0 auto;
+  padding:0 28px;
+}
+
+/* NAV */
+nav {
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:rgba(255,245,248,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+
+nav .wrap {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  height:64px;
+}
+
+.logo {
+  display:flex;
+  align-items:center;
+  text-decoration:none;
+}
+
+.logo img {
+  height:44px;
+  width:auto;
+  display:block;
+  mix-blend-mode:multiply;
+}
+
+.links {
+  display:flex;
+  gap:26px;
+  list-style:none;
+  align-items:center;
+}
+
+.links a {
+  font-size:.92rem;
+  font-weight:500;
+  color:var(--mauve);
+  text-decoration:none;
+}
+
+.links a:hover {
+  color:var(--rose);
+}
+
+.links .hire {
+  background:var(--rose);
+  color:var(--white);
+  padding:8px 18px;
+  border-radius:999px;
+}
+
+.links .hire:hover {
+  background:var(--rose-dark);
+  color:var(--white);
+}
+
+/* HERO */
+.hero {
+  display:grid;
+  grid-template-columns:1.25fr 1fr;
+  gap:56px;
+  align-items:center;
+  padding:72px 0 56px;
+}
+
+.hero h1 {
+  font-family:'Fraunces',serif;
+  font-weight:600;
+  font-size:clamp(2.6rem,6vw,4.4rem);
+  line-height:1.04;
+  letter-spacing:-.02em;
+  margin-bottom:22px;
+}
+
+.hero .lead {
+  font-size:1.12rem;
+  color:var(--mauve);
+  max-width:30em;
+  margin-bottom:30px;
+}
+
+.btns {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:26px;
+}
+
+.btn {
+  display:inline-block;
+  padding:13px 26px;
+  border-radius:999px;
+  font-weight:700;
+  font-size:.95rem;
+  text-decoration:none;
+  transition:background .2s,border-color .2s;
+}
+
+.btn-main {
+  background:var(--rose);
+  color:var(--white);
+}
+
+.btn-main:hover {
+  background:var(--rose-dark);
+}
+
+.btn-line {
+  border:2px solid var(--baby);
+  background:var(--white);
+}
+
+.btn-line:hover {
+  border-color:var(--rose);
+}
+
+.avail {
+  display:inline-block;
+  background:var(--petal);
+  padding:7px 16px;
+  border-radius:999px;
+  font-size:.9rem;
+  color:var(--mauve);
+}
+
+.avail::before {
+  content:'';
+  display:inline-block;
+  width:9px;
+  height:9px;
+  margin-right:9px;
+  border-radius:50%;
+  background:var(--rose);
+  vertical-align:middle;
+}
+
+.avail b {
+  color:var(--plum);
+}
+
+.photo {
+  position:relative;
+  justify-self:center;
+  width:min(100%,340px);
+}
+
+.photo::before {
+  content:'';
+  position:absolute;
+  inset:18px -18px -18px 18px;
+  background:var(--baby);
+  border-radius:42% 58% 46% 54% / 52% 44% 56% 48%;
+}
+
+.photo img {
+  position:relative;
+  width:100%;
+  aspect-ratio:4/5;
+  object-fit:cover;
+  object-position:center top;
+  border-radius:28px;
+  display:block;
+  background:var(--petal);
+}
+
+.hero .lead,
+.hero h1,
+.btns,
+.avail,
+.photo {
+  animation:rise .8s ease both;
+}
+
+.hero .lead {animation-delay:.1s}
+.btns {animation-delay:.2s}
+.avail {animation-delay:.3s}
+.photo {animation-delay:.25s}
+
+@keyframes rise {
+  from {
+    opacity:0;
+    transform:translateY(18px);
+  }
+  to {
+    opacity:1;
+    transform:none;
+  }
+}
+
+/* PROOF */
+.proof {
+  background:var(--baby);
+  border-radius:24px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+  padding:28px 32px;
+  margin-bottom:24px;
+}
+
+.proof div {
+  padding:4px 12px;
+}
+
+.proof strong {
+  display:block;
+  font-family:'Fraunces',serif;
+  font-size:2.1rem;
+  line-height:1.1;
+  color:var(--rose-dark);
+}
+
+.proof span {
+  font-size:.88rem;
+  color:var(--plum);
+}
+
+/* SECTIONS */
+section {
+  padding:64px 0;
+}
+
+h2 {
+  font-family:'Fraunces',serif;
+  font-weight:600;
+  font-size:clamp(1.8rem,3.4vw,2.5rem);
+  line-height:1.15;
+  letter-spacing:-.01em;
+  margin-bottom:12px;
+}
+
+.sub {
+  color:var(--mauve);
+  max-width:36em;
+  margin-bottom:36px;
+}
+
+/* SKILLS */
+.skill {
+  display:grid;
+  grid-template-columns:240px 1fr;
+  gap:28px;
+  padding:26px 0;
+  border-top:1px solid var(--line);
+}
+
+.skill:last-child {
+  border-bottom:1px solid var(--line);
+}
+
+.skill h3 {
+  font-family:'Fraunces',serif;
+  font-weight:600;
+  font-size:1.2rem;
+  line-height:1.3;
+}
+
+.skill p {
+  color:var(--mauve);
+  margin-bottom:10px;
+}
+
+/* TWO-COLUMN SKILL LIST */
+.chips {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  column-gap:24px;
+  row-gap:9px;
+  list-style:none;
+}
+
+.chips li {
+  position:relative;
+  padding:0 0 0 18px;
+  font-size:.88rem;
+  font-weight:500;
+  color:var(--plum);
+  background:transparent;
+  border:0;
+  border-radius:0;
+}
+
+.chips li::before {
+  content:"✓";
+  position:absolute;
+  left:0;
+  color:var(--rose);
+  font-weight:700;
+}
+
+/* TOOLS */
+.tools {
+  background:var(--plum);
+  color:var(--blush);
+  border-radius:28px;
+  padding:48px 44px;
+}
+
+.tools h2 {
+  color:var(--white);
+}
+
+.tools .sub {
+  color:var(--baby);
+  margin-bottom:24px;
+}
+
+.tools ul {
+  list-style:none;
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.tools li {
+  border:1px solid rgba(248,215,227,.35);
+  padding:6px 16px;
+  border-radius:999px;
+  font-size:.9rem;
+}
+
+/* EXPERIENCE */
+.timeline {
+  border-left:3px solid var(--baby);
+  padding-left:32px;
+  display:flex;
+  flex-direction:column;
+  gap:36px;
+}
+
+.job {
+  position:relative;
+}
+
+.job::before {
+  content:'';
+  position:absolute;
+  left:-42px;
+  top:7px;
+  width:15px;
+  height:15px;
+  border-radius:50%;
+  background:var(--rose);
+  border:3px solid var(--blush);
+}
+
+.job h3 {
+  font-family:'Fraunces',serif;
+  font-weight:600;
+  font-size:1.25rem;
+  line-height:1.3;
+}
+
+.meta {
+  color:var(--rose-dark);
+  font-weight:700;
+  font-size:.9rem;
+  margin:2px 0 12px;
+}
+
+.job ul {
+  padding-left:18px;
+  color:var(--mauve);
+}
+
+.job li {
+  margin-bottom:6px;
+}
+
+.job li::marker {
+  color:var(--rose);
+}
+
+.edu {
+  margin-top:44px;
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:22px 26px;
+}
+
+.edu h3 {
+  font-family:'Fraunces',serif;
+  font-weight:600;
+  font-size:1.15rem;
+}
+
+.edu p {
+  color:var(--mauve);
+}
+
+/* PORTFOLIO */
+.work {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:16px;
+}
+
+.work a {
+  display:block;
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:22px;
+  text-decoration:none;
+  transition:border-color .2s;
+}
+
+.work a:hover {
+  border-color:var(--rose);
+}
+
+.work strong {
+  display:block;
+  font-family:'Fraunces',serif;
+  font-weight:600;
+  font-size:1.05rem;
+  margin-bottom:4px;
+}
+
+.work span {
+  font-size:.88rem;
+  color:var(--mauve);
+}
+
+/* PROJECT */
+#projects .sub {
+  max-width:none;
+}
+
+.shots {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));
+  gap:18px;
+  margin-bottom:28px;
+}
+
+.shot {
+  display:block;
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:18px;
+  overflow:hidden;
+  text-decoration:none;
+  transition:border-color .2s;
+}
+
+.shot:hover {
+  border-color:var(--rose);
+}
+
+.shot img {
+  display:block;
+  width:100%;
+  height:auto;
+  border-bottom:1px solid var(--line);
+}
+
+.cap {
+  display:block;
+  padding:14px 18px;
+}
+
+.cap strong {
+  display:block;
+  font-family:'Fraunces',serif;
+  font-weight:600;
+  font-size:1.02rem;
+}
+
+.cap span {
+  font-size:.88rem;
+  color:var(--mauve);
+}
+
+.proj2 {
+  margin-top:72px;
+}
+
+.points {
+  padding-left:20px;
+  color:var(--mauve);
+  margin:0 0 28px;
+  max-width:44em;
+}
+
+.points li {
+  margin-bottom:8px;
+}
+
+.points li::marker {
+  color:var(--rose);
+}
+
+.points b {
+  color:var(--plum);
+}
+
 /* CONTACT SECTION */
 #contact .wrap {
-  max-width: 1200px;
+  max-width:1200px;
 }
 
 .contact {
-  display: grid;
-  grid-template-columns: minmax(300px, 40%) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(28px, 4vw, 52px);
-  width: 100%;
-  max-width: 1120px;
-  min-height: 470px;
-  margin: 0 auto;
-  padding: 40px clamp(28px, 4vw, 50px);
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: 30px;
-  text-align: center;
+  display:grid;
+  grid-template-columns:minmax(300px,40%) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(28px,4vw,52px);
+  width:100%;
+  max-width:1120px;
+  min-height:470px;
+  margin:0 auto;
+  padding:40px clamp(28px,4vw,50px);
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:30px;
+  text-align:center;
 }
 
 .contact-photo {
-  display: block;
-  width: 100%;
-  max-width: 380px;
-  max-height: 410px;
-  height: auto;
-  object-fit: contain;
-  object-position: center bottom;
-  justify-self: center;
-  align-self: end;
+  display:block;
+  width:100%;
+  max-width:380px;
+  max-height:410px;
+  height:auto;
+  object-fit:contain;
+  object-position:center bottom;
+  justify-self:center;
+  align-self:end;
 }
 
 .contact-content {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
 }
 
 .contact-content h2 {
-  font-size: clamp(2rem, 3vw, 2.7rem);
-  margin-bottom: 14px;
+  font-size:clamp(2rem,3vw,2.7rem);
+  margin-bottom:14px;
 }
 
 .contact-content p {
-  color: var(--mauve);
-  margin: 0 auto 22px;
-  max-width: 34em;
+  color:var(--mauve);
+  margin:0 auto 22px;
+  max-width:34em;
 }
 
 .hours {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  margin: 0 auto 10px;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+  margin:0 auto 10px;
 }
 
 .hours span {
-  background: var(--petal);
-  padding: 11px 17px;
-  border-radius: 14px;
-  font-size: .92rem;
-  color: var(--plum);
-  line-height: 1.4;
+  background:var(--petal);
+  padding:11px 17px;
+  border-radius:14px;
+  font-size:.92rem;
+  color:var(--plum);
+  line-height:1.4;
 }
 
 .hours b {
-  display: block;
-  font-size: .75rem;
-  font-weight: 700;
-  letter-spacing: .04em;
-  text-transform: uppercase;
-  color: var(--rose-dark);
+  display:block;
+  font-size:.75rem;
+  font-weight:700;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color:var(--rose-dark);
 }
 
 .contact-content p.hours-note {
-  font-size: .85rem;
-  margin: 0 auto 24px;
+  font-size:.85rem;
+  margin:0 auto 24px;
 }
 
 .contact-content p.connect {
-  font-family: 'Fraunces', serif;
-  font-weight: 600;
-  font-size: 1.2rem;
-  color: var(--plum);
-  margin: 28px auto 0;
+  font-family:'Fraunces',serif;
+  font-weight:600;
+  font-size:1.2rem;
+  color:var(--plum);
+  margin:28px auto 0;
 }
 
 .social {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 14px;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:12px;
+  margin-top:14px;
 }
 
 .social a {
-  padding: 10px 22px;
-  border-radius: 999px;
-  border: 2px solid var(--baby);
-  font-weight: 600;
-  font-size: .92rem;
-  text-decoration: none;
-  background: var(--blush);
+  padding:10px 22px;
+  border-radius:999px;
+  border:2px solid var(--baby);
+  font-weight:600;
+  font-size:.92rem;
+  text-decoration:none;
+  background:var(--blush);
 }
 
 .social a:hover {
-  border-color: var(--rose);
-  color: var(--rose-dark);
+  border-color:var(--rose);
+  color:var(--rose-dark);
+}
+
+/* FOOTER */
+footer {
+  text-align:center;
+  color:var(--mauve);
+  font-size:.85rem;
+  padding:36px 28px 48px;
 }
 
 /* TABLET */
-@media (max-width: 780px) {
+@media(max-width:780px) {
+  nav .wrap {
+    flex-wrap:wrap;
+    height:auto;
+    padding-top:10px;
+    padding-bottom:10px;
+    row-gap:6px;
+  }
+
+  .logo {
+    width:100%;
+    justify-content:center;
+  }
+
+  .logo img {
+    height:38px;
+  }
+
+  .links {
+    width:100%;
+    justify-content:space-between;
+    gap:8px;
+  }
+
+  .links a {
+    font-size:.85rem;
+  }
+
+  .links .hire {
+    padding:6px 14px;
+  }
+
+  .hero {
+    grid-template-columns:1fr;
+    gap:40px;
+    padding:44px 0 36px;
+  }
+
+  .photo {
+    width:min(78%,300px);
+    order:-1;
+  }
+
+  .proof {
+    grid-template-columns:1fr 1fr;
+    padding:20px;
+  }
+
+  .skill {
+    grid-template-columns:1fr;
+    gap:8px;
+  }
+
+  .chips {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    column-gap:16px;
+    row-gap:10px;
+  }
+
+  .tools {
+    padding:34px 24px;
+  }
+
+  #contact .wrap {
+    max-width:1040px;
+  }
+
   .contact {
-    grid-template-columns: minmax(150px, 35%) minmax(0, 1fr);
-    gap: 20px;
-    padding: 28px 20px;
-    min-height: 0;
+    grid-template-columns:minmax(170px,36%) minmax(0,1fr);
+    gap:20px;
+    padding:30px 24px;
+    min-height:0;
   }
 
   .contact-photo {
-    max-width: 100%;
-    max-height: 320px;
-  }
-}
-
-/* MOBILE */
-@media (max-width: 520px) {
-  .contact {
-    grid-template-columns: minmax(105px, 30%) minmax(0, 1fr);
-    gap: 12px;
-    padding: 22px 14px;
+    max-width:100%;
+    max-height:340px;
   }
 
-  .contact-photo {
-    max-height: 260px;
+  .contact-content h2 {
+    font-size:clamp(1.6rem,3.5vw,2.2rem);
   }
 
   .hours {
-    gap: 6px;
+    gap:7px;
   }
 
   .hours span {
-    padding: 7px 8px;
-    font-size: .75rem;
+    padding:8px 10px;
+    font-size:.82rem;
   }
 
   .social {
-    gap: 6px;
+    gap:7px;
   }
 
   .social a {
-    padding: 7px 9px;
-    font-size: .76rem;
+    padding:8px 12px;
+    font-size:.82rem;
+  }
+
+  .wrap {
+    padding:0 20px;
+  }
+}
+
+/* SMALL MOBILE */
+@media(max-width:520px) {
+  .contact {
+    grid-template-columns:minmax(110px,30%) minmax(0,1fr);
+    gap:12px;
+    padding:22px 14px;
+    border-radius:22px;
+  }
+
+  .contact-photo {
+    max-height:260px;
+  }
+
+  .contact-content h2 {
+    font-size:1.5rem;
+  }
+
+  .hours {
+    gap:6px;
+  }
+
+  .hours span {
+    font-size:.76rem;
+    padding:7px 8px;
+  }
+
+  .social {
+    gap:6px;
+  }
+
+  .social a {
+    font-size:.76rem;
+    padding:7px 9px;
+  }
+
+  .contact-content p {
+    font-size:.88rem;
+  }
+}
+
+@media(max-width:420px) {
+  .chips {
+    column-gap:10px;
+  }
+
+  .chips li {
+    font-size:.82rem;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  * {
+    animation:none!important;
+    scroll-behavior:auto!important;
   }
 }
 </style>
+</head>
 
-<section id="contact">
+<body>
+
+<!-- NAVIGATION -->
+<nav>
   <div class="wrap">
-    <div class="contact">
 
-      <!-- LEFT: PORTRAIT -->
-      <img
-        class="contact-photo"
-        src="Media.png"
-        alt="Portrait of Winmarie Clapano"
-      />
+    <a class="logo" href="#top" aria-label="Winmarie Clapano, back to top">
+      <img src="OWVA%20Floral%20Serif%20Wordmark.png" alt="OWVA logo"/>
+    </a>
 
-      <!-- RIGHT: CONTACT INFORMATION -->
-      <div class="contact-content">
+    <ul class="links">
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a class="hire" href="#contact">Hire me</a></li>
+    </ul>
 
-        <h2>Let's work together</h2>
+  </div>
+</nav>
 
-        <p>
-          I'm open to part-time and full-time remote roles.
-          Send a message and I'll reply within 24 hours.
+<main id="top">
+
+  <!-- HERO SECTION -->
+  <div class="wrap">
+    <header class="hero">
+
+      <div>
+        <h1>I keep the work organized, on time, and answered.</h1>
+
+        <p class="lead">
+          I'm Winmarie, a virtual assistant in the Philippines.
+          I support teams with SEO and content, web design,
+          ecommerce orders, customer support, and construction cost estimating.
         </p>
 
-        <div class="hours">
-          <span>
-            <b>Philippines</b>
-            9 AM to 5 PM
-          </span>
+        <div class="btns">
+          <a class="btn btn-main" href="#contact">Hire me</a>
 
-          <span>
-            <b>US Eastern</b>
-            8 PM to 4 AM
-          </span>
-
-          <span>
-            <b>UK</b>
-            1 AM to 9 AM
-          </span>
+          <a class="btn btn-line"
+             href="https://www.linkedin.com/in/winmarie-clapano-14ba7a216/"
+             target="_blank"
+             rel="noopener">
+            View LinkedIn
+          </a>
         </div>
 
-        <p class="hours-note">
-          US and UK times are for winter and shift one hour in summer.
+        <p class="avail">
+          <b>Open to remote work.</b>
+          Available 9 AM to 5 PM Philippine Time.
         </p>
+      </div>
 
-        <a
-          class="btn btn-main"
-          href="mailto:clapanowinmarie.180182@gmail.com"
-        >
-          Email me
+      <div class="photo">
+        <img src="./profile.jpg" alt="Portrait of Winmarie Clapano"/>
+      </div>
+
+    </header>
+
+    <!-- HIGHLIGHTS -->
+    <div class="proof" aria-label="Highlights">
+
+      <div>
+        <strong>100%</strong>
+        <span>of customer emails answered within 24 hours, over 12 months</span>
+      </div>
+
+      <div>
+        <strong>40+</strong>
+        <span>blog posts published across 8 content categories</span>
+      </div>
+
+      <div>
+        <strong>15+</strong>
+        <span>platforms used to distribute content</span>
+      </div>
+
+      <div>
+        <strong>5</strong>
+        <span>construction projects supported with estimates and bids</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+
+      <h2>What I can do for your team</h2>
+      <p class="sub">Five areas I work in, with the tools I use for each.</p>
+
+      <div class="skill">
+        <h3>SEO and content</h3>
+        <div>
+          <p>
+            Keyword research, writing and rewriting website content,
+            on-page and off-page optimization, and link building through outreach.
+          </p>
+
+          <ul class="chips">
+            <li>Keyword research</li>
+            <li>Competitor analysis</li>
+            <li>Blog and web copy</li>
+            <li>Content calendars</li>
+            <li>On-page SEO</li>
+            <li>Web design</li>
+            <li>Off-page SEO</li>
+            <li>Social media distribution</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="skill">
+        <h3>Web design</h3>
+        <div>
+          <p>
+            Building and updating pages with clean structure,
+            metadata, and internal links.
+          </p>
+
+          <ul class="chips">
+            <li>Wix</li>
+            <li>Divi</li>
+            <li>WordPress</li>
+            <li>Landing pages</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="skill">
+        <h3>Ecommerce and customer support</h3>
+        <div>
+          <p>
+            Order monitoring, adjustments and refunds by company policy,
+            inbox management, and clear written replies.
+          </p>
+
+          <ul class="chips">
+            <li>Shopify</li>
+            <li>Order processing</li>
+            <li>Refunds and adjustments</li>
+            <li>Email support</li>
+            <li>Klaviyo</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="skill">
+        <h3>Estimating and project support</h3>
+        <div>
+          <p>
+            Material and labor cost estimates, quantity takeoffs,
+            vendor quote comparison, scope of work documents, and bid packages.
+          </p>
+
+          <ul class="chips">
+            <li>Cost estimation</li>
+            <li>Quantity takeoffs</li>
+            <li>Vendor quotes</li>
+            <li>Bid packages</li>
+            <li>Project documentation</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="skill">
+        <h3>Operations and data</h3>
+        <div>
+          <p>
+            Task coordination, SOPs, tracking systems that flag delays early,
+            and internal reports that help teams decide.
+          </p>
+
+          <ul class="chips">
+            <li>SOP writing</li>
+            <li>Task coordination</li>
+            <li>Tracking sheets</li>
+            <li>Reporting</li>
+            <li>Social media scheduling</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TOOLS -->
+  <div class="wrap">
+    <div class="tools">
+
+      <h2>Tools I use</h2>
+      <p class="sub">Day to day, I work in these.</p>
+
+      <ul>
+        <li>Semrush</li>
+        <li>WordPress</li>
+        <li>Divi</li>
+        <li>Wix</li>
+        <li>Yoast SEO</li>
+        <li>Shopify</li>
+        <li>Klaviyo</li>
+        <li>ChatGPT</li>
+        <li>Gemini</li>
+        <li>Claude</li>
+        <li>Microsoft Excel</li>
+        <li>Google Sheets, Docs, Drive</li>
+        <li>Microsoft Word and PowerPoint</li>
+        <li>Trello</li>
+        <li>Asana</li>
+        <li>Slack</li>
+        <li>Gmail</li>
+        <li>Photoshop</li>
+        <li>Basic CRM</li>
+      </ul>
+
+    </div>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="wrap">
+
+      <h2>Experience</h2>
+
+      <p class="sub">
+        Two and a half years in SEO support, two years in customer support
+        and operations, and construction support before that.
+      </p>
+
+      <div class="timeline">
+
+        <div class="job">
+          <h3>Business Operations and Customer Support Virtual Assistant</h3>
+          <p class="meta">
+            Tugas Virtual Solutions | Independent contractor | Aug 2025 to Dec 2026
+          </p>
+
+          <ul>
+            <li>
+              Monitored production and order status for an ecommerce client
+              and processed orders, adjustments, and refunds by company policy.
+            </li>
+            <li>
+              Managed the customer email inbox with a 100% response rate
+              within 24 hours over 12 months.
+            </li>
+            <li>
+              Wrote SOPs for production processes and customer support responses.
+            </li>
+            <li>
+              Built Google Sheets trackers that flag order delays early,
+              and prepared internal reports in Google Docs.
+            </li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <h3>SEO and Digital Operations Assistant</h3>
+          <p class="meta">
+            Tugas Virtual Solutions | Independent contractor | Jan 2024 to Aug 2025
+          </p>
+
+          <ul>
+            <li>
+              Handled SEO for a client website: keyword research,
+              content writing, and on-page and off-page optimization.
+            </li>
+            <li>
+              Published 40+ blog posts across 8 categories
+              and distributed content across 15+ platforms.
+            </li>
+            <li>
+              Earned backlinks through HARO outreach, with live verifiable links.
+            </li>
+            <li>
+              Wrote and edited product pages, blog posts, and landing pages.
+            </li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <h3>Project and Cost Estimation Assistant</h3>
+          <p class="meta">Construction Company, on-site | 2023 to 2024</p>
+
+          <ul>
+            <li>
+              Supported cost estimates on 5 residential and commercial projects,
+              from material and labor data to budgets and bids.
+            </li>
+            <li>
+              Performed quantity takeoffs and compared quotes
+              from 5 to 8 local vendors per project.
+            </li>
+            <li>
+              Assembled bid packages with cost breakdowns, takeoffs,
+              vendor quotes, and scope of work documents.
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="edu">
+        <h3>BS Civil Engineering</h3>
+        <p>St. Peter's College, graduated 2022</p>
+
+        <h3 style="margin-top:14px">Languages</h3>
+        <p>English, Bisaya/Cebuano, basic Spanish</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="wrap">
+
+      <h2>Project: order management system</h2>
+
+      <p class="sub">
+        I managed this order system in my customer support and operations role
+        for a company that sells custom medical insoles. This version is rebuilt
+        from that work, with standard statuses, a follow-up flag that shows
+        which orders need action, and a live dashboard. Customer names, emails,
+        phone numbers, addresses, and the company name are removed.
+        Order numbers are kept as they were.
+      </p>
+
+      <div class="shots">
+
+        <a class="shot"
+           href="Order%20Management%20Dashboard.png"
+           target="_blank"
+           rel="noopener">
+
+          <img
+            src="Order%20Management%20Dashboard.png"
+            alt="Order management dashboard showing key totals and orders by status"
+            loading="lazy"
+          />
+
+          <span class="cap">
+            <strong>Dashboard</strong>
+            <span>Live totals and status breakdown</span>
+          </span>
         </a>
 
-        <p class="connect">Let's connect</p>
+        <a class="shot"
+           href="Order%20Management%20Dashboard%202.png"
+           target="_blank"
+           rel="noopener">
 
-        <div class="social">
-          <a
-            href="https://www.linkedin.com/in/winmarie-clapano-14ba7a216/"
-            target="_blank"
-            rel="noopener"
-          >LinkedIn</a>
+          <img
+            src="Order%20Management%20Dashboard%202.png"
+            alt="Order management dashboard charts for status, refund reasons, and monthly volume"
+            loading="lazy"
+          />
 
-          <a
-            href="https://www.fiverr.com/s/yvkG8vV"
-            target="_blank"
-            rel="noopener"
-          >Fiverr</a>
+          <span class="cap">
+            <strong>Dashboard charts</strong>
+            <span>Status, refund reasons, and monthly volume</span>
+          </span>
+        </a>
 
-          <a
-            href="https://www.facebook.com/share/1A3JTf2KUD/"
-            target="_blank"
-            rel="noopener"
-          >Facebook</a>
+        <a class="shot"
+           href="Orders.png"
+           target="_blank"
+           rel="noopener">
+
+          <img
+            src="Orders.png"
+            alt="Orders tracker sheet with status, stage, and follow-up flag columns"
+            loading="lazy"
+          />
+
+          <span class="cap">
+            <strong>Orders tracker</strong>
+            <span>One row per order with status and follow-up flags</span>
+          </span>
+        </a>
+
+        <a class="shot"
+           href="Refunds%20%26%20Remakes.png"
+           target="_blank"
+           rel="noopener">
+
+          <img
+            src="Refunds%20%26%20Remakes.png"
+            alt="Refunds and remakes log with reasons and approval status"
+            loading="lazy"
+          />
+
+          <span class="cap">
+            <strong>Refunds and remakes log</strong>
+            <span>Reasons, approvals, and days to process</span>
+          </span>
+        </a>
+
+      </div>
+
+      <div class="btns">
+        <a class="btn btn-main"
+           href="https://docs.google.com/spreadsheets/d/1cAJF2SNFXdjQILDU2Pfm2gngYNjXYnGH/edit?usp=sharing"
+           target="_blank"
+           rel="noopener">
+          Open the workbook
+        </a>
+      </div>
+
+      <div class="proj2">
+
+        <h2>Project: support SOP and email templates</h2>
+
+        <p class="sub">
+          I wrote and used these in my customer support and operations role
+          for a company that sells custom medical insoles. Customer names,
+          emails, links, addresses, logins, and the company name are removed,
+          and replies use [bracketed] placeholders. Order numbers are kept as they were.
+        </p>
+
+        <ul class="points">
+          <li>
+            <b>Support SOP:</b> intake checks, cancellations, refunds and discounts,
+            remakes, shipping updates, compliance limits, escalation,
+            tone guide, and a daily report format.
+          </li>
+
+          <li>
+            <b>Email templates:</b> 44 reply templates in six groups,
+            plus five worked examples with order numbers.
+          </li>
+
+          <li>
+            <b>What it shows:</b> clear writing within policy limits,
+            a repeatable process for common situations, and careful handling
+            of health-related questions (no diagnosing, clinical issues escalated).
+          </li>
+        </ul>
+
+        <div class="btns">
+          <a class="btn btn-main"
+             href="https://docs.google.com/document/d/1MyxAWIB3-V4uUqp-2_soKVUZsSbj5yK8/edit?usp=sharing"
+             target="_blank"
+             rel="noopener">
+            Open the SOP
+          </a>
+
+          <a class="btn btn-main"
+             href="https://docs.google.com/document/d/1P7RPrz8dukSUY2lSj8hn9Es9tdVfF5cx/edit?usp=sharing"
+             target="_blank"
+             rel="noopener">
+            Open the email templates
+          </a>
         </div>
 
       </div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact">
+    <div class="wrap">
+
+      <div class="contact">
+
+        <!-- LEFT SIDE: PORTRAIT -->
+        <img
+          class="contact-photo"
+          src="Media.png"
+          alt="Portrait of Winmarie Clapano"
+        />
+
+        <!-- RIGHT SIDE: CONTACT INFORMATION -->
+        <div class="contact-content">
+
+          <h2>Let's work together</h2>
+
+          <p>
+            I'm open to part-time and full-time remote roles.
+            Send a message and I'll reply within 24 hours.
+          </p>
+
+          <div class="hours" aria-label="Working hours by time zone">
+
+            <span>
+              <b>Philippines</b>
+              9 AM to 5 PM
+            </span>
+
+            <span>
+              <b>US Eastern</b>
+              8 PM to 4 AM
+            </span>
+
+            <span>
+              <b>UK</b>
+              1 AM to 9 AM
+            </span>
+
+          </div>
+
+          <p class="hours-note">
+            US and UK times are for winter and shift one hour in summer.
+          </p>
+
+          <a class="btn btn-main"
+             href="mailto:clapanowinmarie.180182@gmail.com">
+            Email me
+          </a>
+
+          <p class="connect">Let's connect</p>
+
+          <div class="social" role="list" aria-label="Social media">
+
+            <a
+              href="https://www.linkedin.com/in/winmarie-clapano-14ba7a216/"
+              target="_blank"
+              rel="noopener">
+              LinkedIn
+            </a>
+
+            <a
+              href="https://www.fiverr.com/s/yvkG8vV"
+              target="_blank"
+              rel="noopener">
+              Fiverr
+            </a>
+
+            <a
+              href="https://www.facebook.com/share/1A3JTf2KUD/"
+              target="_blank"
+              rel="noopener">
+              Facebook
+            </a>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  Winmarie Clapano | Iligan City, Philippines |
+  Available 9 AM to 5 PM Philippine Time
+</footer>
+
+</body>
+</html>
