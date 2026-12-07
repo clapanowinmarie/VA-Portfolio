@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -149,7 +150,38 @@ h2{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(1.8rem,3.4vw,2.5
 .points b{color:var(--plum)}
 
 /* CONTACT */
-.contact{background:var(--white);border:1px solid var(--line);border-radius:28px;padding:52px 40px;text-align:center}
+.contact{
+  display:grid;
+  grid-template-columns:minmax(140px,220px) minmax(0,1fr);
+  grid-template-rows:auto auto auto auto auto auto auto;
+  align-items:center;
+  column-gap:36px;
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:28px;
+  padding:44px 40px;
+  text-align:center;
+}
+.contact-photo{
+  grid-column:1;
+  grid-row:1 / span 7;
+  display:block;
+  width:100%;
+  max-width:220px;
+  height:auto;
+  margin:0 auto;
+  object-fit:contain;
+}
+.contact h2,.contact > p:not(.connect),.contact .hours,.contact .hours-note,
+.contact > .btn,.contact .connect,.contact .social{grid-column:2}
+.contact h2{grid-row:1}
+.contact > p:not(.connect){grid-row:2}
+.contact .hours{grid-row:3}
+.contact .hours-note{grid-row:4}
+.contact > .btn{grid-row:5;justify-self:center}
+.contact .connect{grid-row:6}
+.contact .social{grid-row:7}
+
 .contact p{color:var(--mauve);margin:0 auto 26px;max-width:30em}
 .social{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
 .social a{padding:9px 20px;border-radius:999px;border:2px solid var(--baby);font-weight:600;font-size:.9rem;text-decoration:none;background:var(--blush)}
@@ -176,7 +208,17 @@ footer{text-align:center;color:var(--mauve);font-size:.85rem;padding:36px 28px 4
   .skill{grid-template-columns:1fr;gap:8px}
   .chips{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;row-gap:10px}
   .tools{padding:34px 24px}
-  .contact{padding:36px 22px}
+
+  .contact{
+    grid-template-columns:minmax(100px,30%) minmax(0,1fr);
+    column-gap:18px;
+    padding:30px 18px;
+  }
+  .contact-photo{max-width:100%}
+  .contact .hours{gap:7px}
+  .contact .hours span{padding:8px 10px;font-size:.82rem}
+  .contact .social{gap:7px}
+  .contact .social a{padding:8px 12px;font-size:.82rem}
   .wrap{padding:0 20px}
 }
 @media(max-width:420px){
@@ -394,20 +436,27 @@ footer{text-align:center;color:var(--mauve);font-size:.85rem;padding:36px 28px 4
     </div>
   </section>
 
-
+  <!-- CONTACT SECTION: portrait on the left, content on the right -->
   <section id="contact">
     <div class="wrap">
       <div class="contact">
+        <img class="contact-photo" src="Media.png" alt="Portrait of Winmarie Clapano"/>
+
         <h2>Let's work together</h2>
         <p>I'm open to part-time and full-time remote roles. Send a message and I'll reply within 24 hours.</p>
+
         <div class="hours" aria-label="Working hours by time zone">
           <span><b>Philippines</b>9 AM to 5 PM</span>
           <span><b>US Eastern</b>8 PM to 4 AM</span>
           <span><b>UK</b>1 AM to 9 AM</span>
         </div>
+
         <p class="hours-note">US and UK times are for winter and shift one hour in summer.</p>
+
         <a class="btn btn-main" href="mailto:clapanowinmarie.180182@gmail.com">Email me</a>
+
         <p class="connect">Let's connect</p>
+
         <div class="social" role="list" aria-label="Social media">
           <a href="https://www.linkedin.com/in/winmarie-clapano-14ba7a216/" target="_blank" rel="noopener">LinkedIn</a>
           <a href="https://www.fiverr.com/s/yvkG8vV" target="_blank" rel="noopener">Fiverr</a>
