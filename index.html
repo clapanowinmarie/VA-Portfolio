@@ -133,6 +133,15 @@ h2{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(1.8rem,3.4vw,2.5
 .work strong{display:block;font-family:'Fraunces',serif;font-weight:600;font-size:1.05rem;margin-bottom:4px}
 .work span{font-size:.88rem;color:var(--mauve)}
 
+/* PROJECT */
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-bottom:28px}
+.shot{display:block;background:var(--white);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;transition:border-color .2s}
+.shot:hover{border-color:var(--rose)}
+.shot img{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
+.cap{display:block;padding:14px 18px}
+.cap strong{display:block;font-family:'Fraunces',serif;font-weight:600;font-size:1.02rem}
+.cap span{font-size:.88rem;color:var(--mauve)}
+
 /* CONTACT */
 .contact{background:var(--white);border:1px solid var(--line);border-radius:28px;padding:52px 40px;text-align:center}
 .contact p{color:var(--mauve);margin:0 auto 26px;max-width:30em}
@@ -174,6 +183,7 @@ footer{text-align:center;color:var(--mauve);font-size:.85rem;padding:36px 28px 4
     <ul class="links">
       <li><a href="#skills">Skills</a></li>
       <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
       <li><a href="#portfolio">Portfolio</a></li>
       <li><a class="hire" href="#contact">Hire me</a></li>
     </ul>
@@ -324,6 +334,37 @@ footer{text-align:center;color:var(--mauve);font-size:.85rem;padding:36px 28px 4
         <p>St. Peter's College, graduated 2022</p>
         <h3 style="margin-top:14px">Languages</h3>
         <p>English, Bisaya/Cebuano, basic Spanish</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2>Project: order management system</h2>
+      <p class="sub">A mock project based on my customer support and operations work for a company that sells custom medical insoles. Customer names, emails, and addresses are removed, and the company appears as [company_name]. Order numbers are kept.</p>
+
+      <div class="shots">
+        <a class="shot" href="Order%20Management%20Dashboard.png" target="_blank" rel="noopener">
+          <img src="Order%20Management%20Dashboard.png" alt="Order management dashboard showing key totals and orders by status" loading="lazy"/>
+          <span class="cap"><strong>Dashboard</strong><span>Live totals and status breakdown</span></span>
+        </a>
+        <a class="shot" href="Order%20Management%20Dashboard%202.png" target="_blank" rel="noopener">
+          <img src="Order%20Management%20Dashboard%202.png" alt="Order management dashboard charts for status, refund reasons, and monthly volume" loading="lazy"/>
+          <span class="cap"><strong>Dashboard charts</strong><span>Status, refund reasons, and monthly volume</span></span>
+        </a>
+        <a class="shot" href="Orders.png" target="_blank" rel="noopener">
+          <img src="Orders.png" alt="Orders tracker sheet with status, stage, and follow-up flag columns" loading="lazy"/>
+          <span class="cap"><strong>Orders tracker</strong><span>One row per order with status and follow-up flags</span></span>
+        </a>
+        <a class="shot" href="Refunds%20%26%20Remakes.png" target="_blank" rel="noopener">
+          <img src="Refunds%20%26%20Remakes.png" alt="Refunds and remakes log with reasons and approval status" loading="lazy"/>
+          <span class="cap"><strong>Refunds and remakes log</strong><span>Reasons, approvals, and days to process</span></span>
+        </a>
+      </div>
+
+      <div class="btns">
+        <a class="btn btn-main" href="https://docs.google.com/spreadsheets/d/1cAJF2SNFXdjQILDU2Pfm2gngYNjXYnGH/edit?usp=sharing" target="_blank" rel="noopener">Open the workbook</a>
+        <a class="btn btn-line" href="Order_Management_System_Mock.xlsx" download>Download .xlsx</a>
       </div>
     </div>
   </section>
