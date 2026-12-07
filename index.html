@@ -154,7 +154,12 @@ h2{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(1.8rem,3.4vw,2.5
 .social{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
 .social a{padding:9px 20px;border-radius:999px;border:2px solid var(--baby);font-weight:600;font-size:.9rem;text-decoration:none;background:var(--blush)}
 .social a:hover{border-color:var(--rose);color:var(--rose-dark)}
-.mail{display:block;margin-top:16px;color:var(--mauve);font-size:.95rem}
+.hours{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 auto 10px}
+.hours span{background:var(--petal);padding:9px 18px;border-radius:14px;font-size:.92rem;font-weight:500;color:var(--plum);line-height:1.35}
+.hours b{display:block;font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--rose-dark)}
+.contact p.hours-note{font-size:.85rem;margin:0 auto 26px}
+.contact p.connect{font-family:'Fraunces',serif;font-weight:600;font-size:1.15rem;color:var(--plum);margin:34px auto 0}
+.connect + .social{margin-top:12px}
 footer{text-align:center;color:var(--mauve);font-size:.85rem;padding:36px 28px 48px}
 
 /* MOBILE */
@@ -395,9 +400,14 @@ footer{text-align:center;color:var(--mauve);font-size:.85rem;padding:36px 28px 4
       <div class="contact">
         <h2>Let's work together</h2>
         <p>I'm open to part-time and full-time remote roles. Send a message and I'll reply within 24 hours.</p>
-        <p style="font-size:.9rem">Working hours: 9 AM to 5 PM Philippine Time (UTC+8). That is 8 PM to 4 AM US Eastern and 1 AM to 9 AM UK in winter, and one hour later in summer.</p>
+        <div class="hours" aria-label="Working hours by time zone">
+          <span><b>Philippines</b>9 AM to 5 PM</span>
+          <span><b>US Eastern</b>8 PM to 4 AM</span>
+          <span><b>UK</b>1 AM to 9 AM</span>
+        </div>
+        <p class="hours-note">US and UK times are for winter and shift one hour in summer.</p>
         <a class="btn btn-main" href="mailto:clapanowinmarie.180182@gmail.com">Email me</a>
-        <a class="mail" href="mailto:clapanowinmarie.180182@gmail.com">clapanowinmarie.180182@gmail.com</a>
+        <p class="connect">Let's connect</p>
         <div class="social" role="list" aria-label="Social media">
           <a href="https://www.linkedin.com/in/winmarie-clapano-14ba7a216/" target="_blank" rel="noopener">LinkedIn</a>
           <a href="https://www.fiverr.com/s/yvkG8vV" target="_blank" rel="noopener">Fiverr</a>
