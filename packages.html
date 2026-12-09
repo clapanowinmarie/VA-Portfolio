@@ -4,13 +4,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Explore OneWin VA service packages for ecommerce operations, customer support, SEO, content, and administrative project support.">
-
-  <title>Services | OneWin VA</title>
+  <meta name="description" content="Explore OneWin VA service packages for ecommerce operations, customer support, SEO, content, and administrative support.">
+  <title>Service Packages | OneWin VA</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -23,47 +22,40 @@
       --mauve: #7D6670;
       --line: #F0D3DE;
       --white: #FFFFFF;
+      --shadow: 0 12px 35px rgba(105, 48, 73, .08);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'Manrope', sans-serif;
-      background: var(--blush);
+      margin: 0;
       color: var(--plum);
-      line-height: 1.7;
+      background: var(--blush);
+      font-family: "Manrope", Arial, sans-serif;
+      line-height: 1.65;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
+    a { color: inherit; }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
     }
 
-    /* HEADER */
+    /* UPDATED HEADER */
 
-    .site-header {
-      width: 100%;
-      background: rgba(255, 245, 248, 0.96);
-      border-bottom: 1px solid var(--line);
+    header {
       position: sticky;
       top: 0;
-      z-index: 1000;
+      z-index: 20;
+      background: rgba(255,245,248,.96);
+      border-bottom: 1px solid var(--line);
       backdrop-filter: blur(12px);
     }
 
-    .header-inner {
-      max-width: 1180px;
-      min-height: 92px;
-      margin: 0 auto;
-      padding: 14px 32px;
+    .nav {
+      min-height: 86px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -71,6 +63,7 @@
     }
 
     .brand {
+      text-decoration: none;
       display: flex;
       align-items: center;
       flex-shrink: 0;
@@ -84,399 +77,481 @@
       object-fit: contain;
     }
 
-    .main-nav {
+    .nav-links {
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      gap: 27px;
-      flex-wrap: wrap;
+      gap: 25px;
     }
 
-    .main-nav a {
+    .nav-links a {
+      text-decoration: none;
       font-size: 12px;
       font-weight: 700;
       color: var(--plum);
-      transition: color 0.2s ease;
+      transition: color .2s ease;
+      white-space: nowrap;
     }
 
-    .main-nav a:hover,
-    .main-nav a.active {
+    .nav-links a:hover,
+    .nav-links a.active {
       color: var(--rose);
     }
 
-    .main-nav .nav-cta {
+    .nav-links .btn {
+      color: var(--white);
+      padding: 10px 20px;
+    }
+
+    .nav-links .btn:hover {
+      color: var(--white);
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px 22px;
+      border-radius: 999px;
+      text-decoration: none;
       background: var(--rose);
       color: var(--white);
-      padding: 10px 19px;
-      border-radius: 30px;
+      font-weight: 800;
+      border: 1px solid var(--rose);
+      transition: .2s ease;
+      cursor: pointer;
     }
 
-    .main-nav .nav-cta:hover {
+    .btn:hover {
       background: var(--rose-dark);
-      color: var(--white);
+      border-color: var(--rose-dark);
+      transform: translateY(-1px);
     }
 
-    /* GENERAL */
-
-    .container {
-      width: min(1120px, calc(100% - 48px));
-      margin: 0 auto;
+    .btn-outline {
+      background: transparent;
+      color: var(--rose-dark);
     }
 
-    .section {
-      padding: 75px 0;
+    .btn-outline:hover { color: white; }
+
+    .hero {
+      padding: 78px 0 62px;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(248,215,227,.9), transparent 32%),
+        linear-gradient(120deg, var(--blush), #FCEAF0 65%, #F8D7E3);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      align-items: center;
+      gap: 45px;
     }
 
     .eyebrow {
-      color: var(--rose);
-      font-size: 11px;
+      color: var(--rose-dark);
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 2px;
       text-transform: uppercase;
-      margin-bottom: 12px;
     }
 
-    h1, h2, h3 {
-      font-family: 'Fraunces', serif;
-      font-weight: 500;
-      line-height: 1.2;
+    h1, h2, h3, .price {
+      font-family: "Fraunces", Georgia, serif;
     }
 
     h1 {
-      font-size: clamp(38px, 5vw, 58px);
-      max-width: 760px;
-      margin: 0 auto 18px;
+      font-size: clamp(42px, 6vw, 66px);
+      line-height: 1.05;
+      margin: 12px 0 18px;
+      letter-spacing: -1.5px;
     }
 
-    h2 {
-      font-size: clamp(30px, 4vw, 42px);
-      margin-bottom: 14px;
-    }
-
-    h3 {
-      font-size: 25px;
-    }
-
-    .section-intro {
-      max-width: 680px;
-      margin: 0 auto 42px;
+    .hero p {
       color: var(--mauve);
-      font-size: 14px;
+      max-width: 620px;
+      font-size: 17px;
+      margin: 0 0 25px;
     }
 
-    .center {
-      text-align: center;
-    }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 13px 23px;
-      border-radius: 30px;
-      background: var(--rose);
-      color: var(--white);
-      font-size: 12px;
-      font-weight: 800;
-      border: 1px solid var(--rose);
-      cursor: pointer;
-      transition: 0.2s ease;
-      font-family: 'Manrope', sans-serif;
-    }
-
-    .button:hover {
-      background: var(--rose-dark);
-      border-color: var(--rose-dark);
-      transform: translateY(-2px);
-    }
-
-    .button-outline {
-      background: transparent;
-      color: var(--rose);
-    }
-
-    .button-outline:hover {
-      background: var(--rose);
-      color: var(--white);
-    }
-
-    /* HERO */
-
-    .hero {
-      padding: 90px 0 80px;
-      background:
-        radial-gradient(circle at 10% 20%, rgba(248, 215, 227, 0.65), transparent 32%),
-        radial-gradient(circle at 90% 70%, rgba(251, 228, 236, 0.8), transparent 30%),
-        var(--blush);
-      text-align: center;
-    }
-
-    .hero h1 span {
-      color: var(--rose);
-    }
-
-    .hero-description {
-      max-width: 650px;
-      margin: 0 auto 28px;
-      color: var(--mauve);
-      font-size: 15px;
-    }
-
-    /* PACKAGE SECTIONS */
-
-    .package-section {
-      padding: 75px 0;
-    }
-
-    .package-section:nth-of-type(even) {
-      background: var(--white);
-    }
-
-    .package-grid {
+    .hero-art {
+      min-height: 260px;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-      align-items: stretch;
-      margin-top: 38px;
+      place-items: center;
+      text-align: center;
+      border: 1px solid rgba(185,58,114,.14);
+      border-radius: 28px;
+      background: linear-gradient(145deg, rgba(255,255,255,.78), rgba(251,228,236,.8));
+      box-shadow: var(--shadow);
+      padding: 30px;
+      position: relative;
+      overflow: hidden;
     }
 
-    .package-card {
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 30px 25px;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 8px 25px rgba(58, 42, 49, 0.035);
+    .hero-art:before, .hero-art:after {
+      content: "✿";
+      position: absolute;
+      color: rgba(185,58,114,.16);
+      font-size: 100px;
+      line-height: 1;
     }
 
-    .package-section:nth-of-type(even) .package-card {
-      background: var(--blush);
+    .hero-art:before { top: -15px; left: 10px; }
+    .hero-art:after { bottom: -25px; right: 15px; font-size: 130px; }
+
+    .hero-art strong {
+      display: block;
+      font-family: "Fraunces", serif;
+      font-size: 30px;
+      color: var(--rose-dark);
+      line-height: 1.2;
     }
 
-    .package-card.featured {
-      border: 2px solid var(--rose);
-      box-shadow: 0 12px 32px rgba(185, 58, 114, 0.10);
-    }
-
-    .package-label {
-      color: var(--rose);
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-
-    .package-card h3 {
-      margin-bottom: 10px;
-    }
-
-    .package-description {
+    .hero-art span {
+      display: block;
       color: var(--mauve);
-      font-size: 12px;
-      min-height: 55px;
+      margin-top: 12px;
+      font-size: 13px;
+    }
+
+    section { padding: 68px 0; }
+
+    .section-heading {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 34px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(30px, 4vw, 42px);
+      line-height: 1.15;
+      margin: 8px 0 10px;
+    }
+
+    .section-heading p {
+      color: var(--mauve);
+      margin: 0;
+    }
+
+    .service-block { margin-bottom: 42px; }
+
+    .service-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
       margin-bottom: 18px;
     }
 
-    .price {
-      font-family: 'Fraunces', serif;
+    .service-icon {
+      flex: 0 0 48px;
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      background: var(--petal);
       color: var(--rose-dark);
-      font-size: 36px;
-      font-weight: 500;
-      margin-bottom: 3px;
+      font-size: 23px;
     }
 
-    .price-note {
+    .service-title h3 {
+      font-size: 25px;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .service-title p {
+      margin: 4px 0 0;
       color: var(--mauve);
-      font-size: 11px;
-      margin-bottom: 22px;
+      font-size: 13px;
     }
 
-    .package-card ul {
-      list-style: none;
-      margin: 0 0 25px;
-      flex-grow: 1;
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
     }
 
-    .package-card li {
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card.featured {
+      border: 2px solid var(--rose);
       position: relative;
-      padding-left: 20px;
-      margin-bottom: 11px;
-      color: var(--plum);
-      font-size: 12px;
     }
 
-    .package-card li::before {
+    .popular {
+      color: var(--rose-dark);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+    }
+
+    .card h4 {
+      font-family: "Fraunces", serif;
+      font-size: 23px;
+      margin: 4px 0 0;
+    }
+
+    .price {
+      color: var(--rose-dark);
+      font-size: 37px;
+      line-height: 1.15;
+      margin-top: 12px;
+    }
+
+    .price small {
+      font-family: "Manrope", sans-serif;
+      font-size: 13px;
+      color: var(--mauve);
+      font-weight: 600;
+    }
+
+    .hours {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--petal);
+      color: var(--rose-dark);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      margin: 12px 0 15px;
+    }
+
+    .card p {
+      color: var(--mauve);
+      font-size: 13px;
+      margin: 0 0 12px;
+    }
+
+    ul.features {
+      padding: 0;
+      margin: 0 0 22px;
+      list-style: none;
+      flex: 1;
+    }
+
+    ul.features li {
+      font-size: 13px;
+      margin: 9px 0;
+      padding-left: 21px;
+      position: relative;
+    }
+
+    ul.features li:before {
       content: "✓";
       color: var(--rose);
-      font-weight: 800;
+      font-weight: 900;
       position: absolute;
       left: 0;
     }
 
-    .package-card .button {
+    .card .btn {
       width: 100%;
-      margin-top: auto;
+      font-size: 13px;
+      padding: 11px 15px;
     }
 
-    /* ADD-ONS */
+    .note {
+      color: var(--mauve);
+      font-size: 12px;
+      text-align: center;
+      margin: 18px auto 0;
+      max-width: 800px;
+    }
 
-    .addons-section {
-      background: var(--petal);
+    .addons-wrap {
+      background: #FCEAF0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
     }
 
     .addons-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 14px;
-      margin-top: 35px;
     }
 
-    .addon-item {
-      background: var(--white);
+    .addon-group {
+      background: rgba(255,255,255,.8);
       border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 18px 20px;
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .addon-group h3 {
+      margin: 0 0 12px;
+      font-size: 20px;
+      color: var(--rose-dark);
+    }
+
+    .addon {
       display: flex;
       justify-content: space-between;
-      align-items: center;
       gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid #F4E0E7;
+      font-size: 12px;
     }
 
-    .addon-item span {
-      font-size: 12px;
-      font-weight: 700;
-    }
+    .addon:last-child { border-bottom: 0; }
 
-    .addon-item strong {
-      color: var(--rose-dark);
-      font-size: 12px;
+    .addon strong {
       white-space: nowrap;
+      color: var(--rose-dark);
     }
 
-    /* HOW IT WORKS */
-
-    .steps-grid {
+    .how-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 25px;
-      margin-top: 38px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
     }
 
     .step {
-      padding: 25px;
-      background: var(--white);
+      text-align: center;
+      padding: 22px 14px;
       border: 1px solid var(--line);
-      border-radius: 15px;
+      border-radius: 16px;
+      background: white;
     }
 
-    .step-number {
+    .step-num {
       width: 38px;
       height: 38px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 12px;
       border-radius: 50%;
-      background: var(--petal);
-      color: var(--rose-dark);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Fraunces', serif;
-      font-size: 19px;
-      margin-bottom: 17px;
+      background: var(--rose);
+      color: white;
+      font-weight: 800;
     }
 
     .step h3 {
-      font-size: 21px;
-      margin-bottom: 9px;
+      font-size: 18px;
+      margin: 0 0 5px;
     }
 
     .step p {
       color: var(--mauve);
       font-size: 12px;
+      margin: 0;
     }
 
-    /* TERMS */
-
-    .terms-section {
-      background: var(--white);
-    }
-
-    .terms-content {
-      max-width: 850px;
-      margin: 35px auto 0;
-      background: var(--blush);
+    .terms {
+      background: white;
       border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 30px 35px;
+      border-radius: 18px;
+      padding: 25px;
     }
 
-    .terms-content ul {
+    .terms h3 {
+      margin: 0 0 12px;
+      font-size: 23px;
+    }
+
+    .terms ul {
+      margin: 0;
       padding-left: 20px;
-    }
-
-    .terms-content li {
-      font-size: 12px;
       color: var(--mauve);
-      margin-bottom: 12px;
+      font-size: 13px;
     }
 
-    /* CTA */
+    .terms li { margin: 7px 0; }
 
-    .final-cta {
-      padding: 85px 20px;
-      text-align: center;
-      background: var(--petal);
+    .cta {
+      background: linear-gradient(120deg, var(--rose-dark), var(--rose));
+      color: white;
+      border-radius: 24px;
+      padding: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
     }
 
-    .final-cta p {
-      max-width: 600px;
-      margin: 0 auto 25px;
-      color: var(--mauve);
-      font-size: 14px;
+    .cta h2 {
+      font-size: 34px;
+      margin: 0 0 7px;
     }
 
-    /* FOOTER */
+    .cta p {
+      margin: 0;
+      color: rgba(255,255,255,.85);
+    }
+
+    .cta .btn {
+      background: white;
+      color: var(--rose-dark);
+      border-color: white;
+      white-space: nowrap;
+    }
 
     footer {
-      padding: 28px 20px;
-      text-align: center;
-      background: var(--blush);
+      padding: 28px 0;
       border-top: 1px solid var(--line);
-    }
-
-    footer p {
       color: var(--mauve);
-      font-size: 11px;
+      font-size: 12px;
     }
 
-    /* RESPONSIVE HEADER AND CONTENT */
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
 
-    @media (max-width: 900px) {
-      .header-inner {
+    .footer-inner a {
+      color: var(--rose-dark);
+      text-decoration: none;
+    }
+
+    @media (max-width: 950px) {
+      .nav {
         gap: 18px;
-        padding-left: 22px;
-        padding-right: 22px;
       }
 
-      .main-nav {
+      .nav-links {
         gap: 16px;
       }
 
-      .package-grid {
-        grid-template-columns: repeat(2, 1fr);
+      .nav-links a {
+        font-size: 11px;
       }
 
-      .addons-grid {
-        grid-template-columns: repeat(2, 1fr);
+      .brand img {
+        height: 52px;
+        max-width: 200px;
       }
     }
 
-    @media (max-width: 780px) {
-      .header-inner {
+    @media (max-width: 850px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-art { min-height: 190px; }
+      .cards { grid-template-columns: 1fr; }
+      .addons-grid { grid-template-columns: 1fr 1fr; }
+      .how-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 700px) {
+      .nav {
+        min-height: auto;
+        padding-top: 12px;
+        padding-bottom: 14px;
         flex-direction: column;
         justify-content: center;
-        gap: 12px;
-        padding: 14px 18px 17px;
+        gap: 10px;
       }
 
       .brand {
@@ -484,583 +559,458 @@
       }
 
       .brand img {
-        height: 52px;
-        max-width: 210px;
+        height: 48px;
+        max-width: 190px;
       }
 
-      .main-nav {
+      .nav-links {
+        width: 100%;
         justify-content: center;
-        gap: 10px 19px;
+        flex-wrap: wrap;
+        gap: 10px 17px;
       }
 
-      .main-nav a {
+      .nav-links a {
         font-size: 11px;
       }
 
-      .main-nav .nav-cta {
-        padding: 8px 15px;
-      }
-
-      .hero {
-        padding: 65px 0;
-      }
-
-      .steps-grid {
-        grid-template-columns: 1fr;
+      .nav-links .btn {
+        padding: 8px 16px;
       }
     }
 
-    @media (max-width: 560px) {
-      .container {
-        width: min(100% - 32px, 1120px);
+    @media (max-width: 600px) {
+      .container { width: min(100% - 28px, 1120px); }
+      .hero { padding: 55px 0 42px; }
+      section { padding: 52px 0; }
+      .addons-grid, .how-grid { grid-template-columns: 1fr; }
+      .cta {
+        padding: 28px 22px;
+        align-items: flex-start;
+        flex-direction: column;
       }
-
-      .brand img {
-        height: 45px;
-        max-width: 185px;
-      }
-
-      .main-nav {
-        gap: 9px 14px;
-      }
-
-      .main-nav a {
-        font-size: 10px;
-      }
-
-      .package-grid,
-      .addons-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .package-card {
-        padding: 26px 22px;
-      }
-
-      .package-description {
-        min-height: 0;
-      }
-
-      .section,
-      .package-section {
-        padding: 58px 0;
-      }
-
-      .terms-content {
-        padding: 23px 20px;
-      }
-
-      .addon-item {
-        padding: 16px;
-      }
+      .cta h2 { font-size: 29px; }
     }
   </style>
 </head>
 
 <body>
 
-  <!-- HEADER -->
-  <header class="site-header">
-    <div class="header-inner">
-
-      <a href="index.html" class="brand" aria-label="OneWin VA Home">
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="OneWin VA home">
         <img
           src="OWVA%20Floral%20Serif%20Wordmark.png"
-          alt="OWVA logo"
+          alt="OWVA Floral Serif Wordmark"
         >
       </a>
 
-      <nav class="main-nav" aria-label="Main navigation">
+      <nav class="nav-links" aria-label="Main navigation">
         <a href="index.html">Home</a>
         <a href="index.html#skills">Skills</a>
         <a href="index.html#experience">Experience</a>
         <a href="index.html#projects">Projects</a>
-        <a href="packages.html" class="active">Services</a>
-        <a href="index.html#contact" class="nav-cta">Contact</a>
+        <a href="#services" class="active">Services</a>
+        <a class="btn" href="#contact">Hire Me</a>
       </nav>
-
     </div>
   </header>
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="container">
-      <p class="eyebrow">OneWin VA Services</p>
+  <main>
 
-      <h1>Reliable Support for Your <span>Business Operations</span></h1>
-
-      <p class="hero-description">
-        Practical virtual assistance for ecommerce operations, customer support,
-        SEO, content management, and administrative project support.
-        Choose a package based on your current business needs.
-      </p>
-
-      <a href="#packages" class="button">Explore Service Packages</a>
-    </div>
-  </section>
-
-  <!-- ECOMMERCE PACKAGES -->
-  <section class="package-section" id="packages">
-    <div class="container">
-
-      <div class="center">
-        <p class="eyebrow">01 / Ecommerce</p>
-        <h2>Ecommerce Operations and Customer Support</h2>
-        <p class="section-intro">
-          Organised order management, customer communication, production
-          follow-ups, and day-to-day ecommerce assistance.
-        </p>
-      </div>
-
-      <div class="package-grid">
-
-        <article class="package-card">
-          <p class="package-label">Essential Support</p>
-          <h3>Starter</h3>
-          <p class="package-description">
-            For businesses that need help with routine order and customer support tasks.
-          </p>
-          <p class="price">$165</p>
-          <p class="price-note">Per month · Up to 15 hours</p>
-          <ul>
-            <li>Order status monitoring</li>
-            <li>Customer email support</li>
-            <li>Order update coordination</li>
-            <li>Basic spreadsheet updates</li>
-            <li>Task and issue tracking</li>
-          </ul>
-          <button class="button button-outline package-button" data-package="Ecommerce Starter">
-            Choose Starter
-          </button>
-        </article>
-
-        <article class="package-card featured">
-          <p class="package-label">Most Comprehensive</p>
-          <h3>Standard</h3>
-          <p class="package-description">
-            For growing businesses that need consistent operational and customer support.
-          </p>
-          <p class="price">$400</p>
-          <p class="price-note">Per month · Up to 40 hours</p>
-          <ul>
-            <li>Everything in Starter</li>
-            <li>Order processing and adjustments</li>
-            <li>Refund and remake coordination</li>
-            <li>Production status follow-ups</li>
-            <li>Customer issue tracking</li>
-            <li>Standard operating procedure updates</li>
-            <li>Weekly task and status summary</li>
-          </ul>
-          <button class="button package-button" data-package="Ecommerce Standard">
-            Choose Standard
-          </button>
-        </article>
-
-        <article class="package-card">
-          <p class="package-label">Extended Support</p>
-          <h3>Ongoing Support</h3>
-          <p class="package-description">
-            For businesses that require regular assistance across multiple operational tasks.
-          </p>
-          <p class="price">$750</p>
-          <p class="price-note">Per month · Up to 75 hours</p>
-          <ul>
-            <li>Everything in Standard</li>
-            <li>Daily order and production monitoring</li>
-            <li>Ongoing inbox management</li>
-            <li>Detailed tracker maintenance</li>
-            <li>Process documentation and SOP maintenance</li>
-            <li>Operational reporting</li>
-            <li>Priority task coordination</li>
-          </ul>
-          <button class="button button-outline package-button" data-package="Ecommerce Ongoing Support">
-            Choose Ongoing Support
-          </button>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- SEO PACKAGES -->
-  <section class="package-section">
-    <div class="container">
-
-      <div class="center">
-        <p class="eyebrow">02 / SEO and Content</p>
-        <h2>SEO and Content Services</h2>
-        <p class="section-intro">
-          Search-focused content planning, keyword research, on-page optimisation,
-          and content publishing support.
-        </p>
-      </div>
-
-      <div class="package-grid">
-
-        <article class="package-card">
-          <p class="package-label">One-Time Project</p>
-          <h3>SEO Starter</h3>
-          <p class="package-description">
-            A focused starting point for businesses that need basic SEO research and recommendations.
-          </p>
-          <p class="price">$150</p>
-          <p class="price-note">One-time project</p>
-          <ul>
-            <li>Basic keyword research</li>
-            <li>Keyword grouping and search intent</li>
-            <li>Basic competitor review</li>
-            <li>On-page SEO review of agreed pages</li>
-            <li>Actionable recommendations</li>
-          </ul>
-          <button class="button button-outline package-button" data-package="SEO Starter">
-            Choose SEO Starter
-          </button>
-        </article>
-
-        <article class="package-card featured">
-          <p class="package-label">Monthly Content Support</p>
-          <h3>SEO Standard</h3>
-          <p class="package-description">
-            For businesses that need consistent SEO content production and page optimisation.
-          </p>
-          <p class="price">$350</p>
-          <p class="price-note">Per month · Deliverable-based</p>
-          <ul>
-            <li>2 SEO blog articles per month</li>
-            <li>Keyword planning</li>
-            <li>On-page optimisation</li>
-            <li>Content formatting and publishing</li>
-            <li>Content calendar maintenance</li>
-          </ul>
-          <button class="button package-button" data-package="SEO Standard">
-            Choose SEO Standard
-          </button>
-        </article>
-
-        <article class="package-card">
-          <p class="package-label">Ongoing SEO Support</p>
-          <h3>SEO Ongoing Support</h3>
-          <p class="package-description">
-            For businesses that need continuous content development and SEO monitoring.
-          </p>
-          <p class="price">$650</p>
-          <p class="price-note">Per month · Deliverable-based</p>
-          <ul>
-            <li>4 SEO blog articles per month</li>
-            <li>Competitor content monitoring</li>
-            <li>Existing content optimisation</li>
-            <li>Search performance monitoring</li>
-            <li>Monthly SEO report</li>
-            <li>Content planning and calendar updates</li>
-          </ul>
-          <button class="button button-outline package-button" data-package="SEO Ongoing Support">
-            Choose SEO Ongoing Support
-          </button>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ADMIN PACKAGES -->
-  <section class="package-section">
-    <div class="container">
-
-      <div class="center">
-        <p class="eyebrow">03 / Administrative Support</p>
-        <h2>Administrative and Project Support</h2>
-        <p class="section-intro">
-          Reliable assistance with documentation, spreadsheets, research,
-          coordination, and project administration.
-        </p>
-      </div>
-
-      <div class="package-grid">
-
-        <article class="package-card">
-          <p class="package-label">Basic Assistance</p>
-          <h3>Admin Starter</h3>
-          <p class="package-description">
-            For businesses that need help with recurring administrative tasks.
-          </p>
-          <p class="price">$110</p>
-          <p class="price-note">Per month · Up to 10 hours</p>
-          <ul>
-            <li>Data entry and spreadsheet updates</li>
-            <li>File and document organisation</li>
-            <li>Internet research</li>
-            <li>Basic email and calendar assistance</li>
-            <li>Task list maintenance</li>
-          </ul>
-          <button class="button button-outline package-button" data-package="Admin Starter">
-            Choose Admin Starter
-          </button>
-        </article>
-
-        <article class="package-card featured">
-          <p class="package-label">Regular Assistance</p>
-          <h3>Admin Standard</h3>
-          <p class="package-description">
-            For businesses that need ongoing administrative and coordination support.
-          </p>
-          <p class="price">$300</p>
-          <p class="price-note">Per month · Up to 30 hours</p>
-          <ul>
-            <li>Everything in Admin Starter</li>
-            <li>Document preparation and formatting</li>
-            <li>Research and information organisation</li>
-            <li>Project tracker updates</li>
-            <li>Follow-up and task coordination</li>
-            <li>Weekly progress summaries</li>
-          </ul>
-          <button class="button package-button" data-package="Admin Standard">
-            Choose Admin Standard
-          </button>
-        </article>
-
-        <article class="package-card">
-          <p class="package-label">Extended Assistance</p>
-          <h3>Admin Ongoing Support</h3>
-          <p class="package-description">
-            For businesses that require consistent administrative and project support.
-          </p>
-          <p class="price">$570</p>
-          <p class="price-note">Per month · Up to 60 hours</p>
-          <ul>
-            <li>Everything in Admin Standard</li>
-            <li>Ongoing project administration</li>
-            <li>Detailed spreadsheet and tracker maintenance</li>
-            <li>Vendor and quotation coordination</li>
-            <li>Documentation and reporting support</li>
-            <li>Regular task and deadline monitoring</li>
-          </ul>
-          <button class="button button-outline package-button" data-package="Admin Ongoing Support">
-            Choose Admin Ongoing Support
-          </button>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ADD-ONS -->
-  <section class="section addons-section">
-    <div class="container">
-
-      <div class="center">
-        <p class="eyebrow">Additional Services</p>
-        <h2>Optional Add-Ons</h2>
-        <p class="section-intro">
-          Need something outside the packages? These services can be requested
-          separately or added to an existing arrangement.
-        </p>
-      </div>
-
-      <div class="addons-grid">
-
-        <div class="addon-item">
-          <span>WordPress or Wix Updates</span>
-          <strong>From $60/project</strong>
-        </div>
-
-        <div class="addon-item">
-          <span>Social Media Scheduling</span>
-          <strong>From $120/month</strong>
-        </div>
-
-        <div class="addon-item">
-          <span>Canva Graphics</span>
-          <strong>From $15/design</strong>
-        </div>
-
-        <div class="addon-item">
-          <span>Basic Video Editing</span>
-          <strong>From $35/video</strong>
-        </div>
-
-        <div class="addon-item">
-          <span>SEO Blog Writing</span>
-          <strong>From $60/article</strong>
-        </div>
-
-        <div class="addon-item">
-          <span>Keyword Research</span>
-          <strong>From $75/project</strong>
-        </div>
-
-        <div class="addon-item">
-          <span>Competitor Analysis</span>
-          <strong>From $75/project</strong>
-        </div>
-
-        <div class="addon-item">
-          <span>Custom Spreadsheet or Tracker</span>
-          <strong>From $75/project</strong>
-        </div>
-
-        <div class="addon-item">
-          <span>Construction Quantity Takeoff</span>
-          <strong>From $75/project</strong>
-        </div>
-
-        <div class="addon-item">
-          <span>Cost Estimate Preparation</span>
-          <strong>From $100/project</strong>
-        </div>
-
-        <div class="addon-item">
-          <span>Vendor Quotation Comparison</span>
-          <strong>From $50/project</strong>
-        </div>
-
-        <div class="addon-item">
-          <span>Bid Documentation Support</span>
-          <strong>From $75/project</strong>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- HOW IT WORKS -->
-  <section class="section">
-    <div class="container">
-
-      <div class="center">
-        <p class="eyebrow">Getting Started</p>
-        <h2>How It Works</h2>
-        <p class="section-intro">
-          A straightforward process to understand your requirements
-          and establish the right support arrangement.
-        </p>
-      </div>
-
-      <div class="steps-grid">
-
-        <article class="step">
-          <div class="step-number">1</div>
-          <h3>Choose a Service</h3>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <span class="eyebrow">OneWin VA Services</span>
+          <h1>Service Packages</h1>
           <p>
-            Select the package that best matches your business needs.
-            You may also request a customised arrangement.
+            Practical, dependable support for your ecommerce operations,
+            digital content, and everyday business tasks. Choose a package
+            or request a custom quote based on your needs.
           </p>
-        </article>
+          <a class="btn" href="#services">Explore Packages</a>
+          <a class="btn btn-outline" href="#contact" style="margin-left:8px;">Request a Quote</a>
+        </div>
 
-        <article class="step">
-          <div class="step-number">2</div>
-          <h3>Discuss Your Requirements</h3>
-          <p>
-            Share your tasks, preferred schedule, tools, and expected
-            deliverables so the scope can be confirmed.
-          </p>
-        </article>
+        <div class="hero-art">
+          <div>
+            <strong>Your Goals.<br>My Support.</strong>
+            <span>Organized assistance to help keep your business moving.</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        <article class="step">
-          <div class="step-number">3</div>
-          <h3>Confirm and Begin</h3>
+    <section id="services">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">Ways I Can Help</span>
+          <h2>Choose the Support You Need</h2>
           <p>
-            Once the scope, schedule, and payment arrangements are agreed,
-            work can begin based on the confirmed plan.
+            Monthly packages include the hours or deliverables stated below.
+            Package scope and priorities are agreed before work begins.
           </p>
-        </article>
+        </div>
+
+        <!-- ECOMMERCE PACKAGES -->
+        <div class="service-block">
+          <div class="service-title">
+            <div class="service-icon">▣</div>
+            <div>
+              <h3>Ecommerce Operations and Customer Support</h3>
+              <p>Order management, customer communication, and fulfillment follow-ups.</p>
+            </div>
+          </div>
+
+          <div class="cards">
+
+            <article class="card">
+              <h4>Starter</h4>
+              <div class="price">$165 <small>/ month</small></div>
+              <span class="hours">Up to 15 hours per month</span>
+              <ul class="features">
+                <li>Order tracking and status updates</li>
+                <li>Basic customer email support</li>
+                <li>Order information updates</li>
+                <li>Shipping and fulfillment follow-ups</li>
+              </ul>
+              <a class="btn" href="#" data-package="Ecommerce Starter - $165/month">Choose Starter</a>
+            </article>
+
+            <article class="card featured">
+              <span class="popular">Regular Support</span>
+              <h4>Standard</h4>
+              <div class="price">$400 <small>/ month</small></div>
+              <span class="hours">Up to 40 hours per month</span>
+              <ul class="features">
+                <li>Everything in Starter</li>
+                <li>Order processing and management</li>
+                <li>Refund and replacement coordination</li>
+                <li>Customer inquiry management</li>
+                <li>Order tracking spreadsheet updates</li>
+                <li>Weekly activity reports</li>
+              </ul>
+              <a class="btn" href="#" data-package="Ecommerce Standard - $400/month">Choose Standard</a>
+            </article>
+
+            <article class="card">
+              <h4>Ongoing Support</h4>
+              <div class="price">$750 <small>/ month</small></div>
+              <span class="hours">Up to 75 hours per month</span>
+              <ul class="features">
+                <li>Everything in Standard</li>
+                <li>Daily order and fulfillment monitoring</li>
+                <li>Customer service documentation</li>
+                <li>Standard operating procedure updates</li>
+                <li>Issue and escalation tracking</li>
+                <li>Customized operations reports</li>
+              </ul>
+              <a class="btn" href="#" data-package="Ecommerce Ongoing Support - $750/month">Choose Ongoing Support</a>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- SEO PACKAGES -->
+        <div class="service-block">
+          <div class="service-title">
+            <div class="service-icon">⌕</div>
+            <div>
+              <h3>SEO and Content Support</h3>
+              <p>Keyword research, content planning, on-page optimization, and reporting.</p>
+            </div>
+          </div>
+
+          <div class="cards">
+
+            <article class="card">
+              <h4>SEO Starter</h4>
+              <div class="price">$150 <small>/ project</small></div>
+              <span class="hours">One-time project</span>
+              <ul class="features">
+                <li>Basic website SEO audit</li>
+                <li>Keyword research</li>
+                <li>Search intent identification</li>
+                <li>SEO improvement recommendations</li>
+              </ul>
+              <a class="btn" href="#" data-package="SEO Starter - $150/project">Choose SEO Starter</a>
+            </article>
+
+            <article class="card featured">
+              <span class="popular">Regular Support</span>
+              <h4>SEO Standard</h4>
+              <div class="price">$350 <small>/ month</small></div>
+              <span class="hours">Monthly deliverables</span>
+              <ul class="features">
+                <li>Keyword research and planning</li>
+                <li>2 SEO blog articles per month</li>
+                <li>On-page SEO optimization</li>
+                <li>Blog formatting and publishing</li>
+                <li>Monthly content calendar</li>
+              </ul>
+              <a class="btn" href="#" data-package="SEO Standard - $350/month">Choose SEO Standard</a>
+            </article>
+
+            <article class="card">
+              <h4>SEO Ongoing Support</h4>
+              <div class="price">$650 <small>/ month</small></div>
+              <span class="hours">Monthly deliverables</span>
+              <ul class="features">
+                <li>Everything in SEO Standard</li>
+                <li>4 SEO blog articles per month</li>
+                <li>Competitor content monitoring</li>
+                <li>Content optimization</li>
+                <li>Search performance monitoring</li>
+                <li>Monthly SEO report</li>
+              </ul>
+              <a class="btn" href="#" data-package="SEO Ongoing Support - $650/month">Choose SEO Ongoing</a>
+            </article>
+
+          </div>
+
+          <p class="note">
+            SEO article length, research requirements, included page count,
+            publishing volume, and optimization scope will be agreed upon
+            before work begins. Monthly article counts are deliverables,
+            not an unlimited writing commitment.
+          </p>
+        </div>
+
+        <!-- ADMINISTRATIVE PACKAGES -->
+        <div class="service-block">
+          <div class="service-title">
+            <div class="service-icon">▤</div>
+            <div>
+              <h3>Administrative and Project Support</h3>
+              <p>Organization, documentation, research, spreadsheets, and project coordination.</p>
+            </div>
+          </div>
+
+          <div class="cards">
+
+            <article class="card">
+              <h4>Admin Starter</h4>
+              <div class="price">$110 <small>/ month</small></div>
+              <span class="hours">Up to 10 hours per month</span>
+              <ul class="features">
+                <li>Data entry</li>
+                <li>Document preparation</li>
+                <li>Spreadsheet updates</li>
+                <li>Online research</li>
+              </ul>
+              <a class="btn" href="#" data-package="Admin Starter - $110/month">Choose Starter</a>
+            </article>
+
+            <article class="card featured">
+              <span class="popular">Regular Support</span>
+              <h4>Admin Standard</h4>
+              <div class="price">$300 <small>/ month</small></div>
+              <span class="hours">Up to 30 hours per month</span>
+              <ul class="features">
+                <li>Everything in Starter</li>
+                <li>Email management</li>
+                <li>Task and project tracking</li>
+                <li>Report preparation</li>
+                <li>File and document organization</li>
+              </ul>
+              <a class="btn" href="#" data-package="Admin Standard - $300/month">Choose Standard</a>
+            </article>
+
+            <article class="card">
+              <h4>Admin Ongoing Support</h4>
+              <div class="price">$570 <small>/ month</small></div>
+              <span class="hours">Up to 60 hours per month</span>
+              <ul class="features">
+                <li>Everything in Standard</li>
+                <li>Administrative coordination</li>
+                <li>Standard operating procedure documentation</li>
+                <li>Project progress monitoring</li>
+                <li>Vendor quotation tracking</li>
+                <li>Customized spreadsheets and reports</li>
+              </ul>
+              <a class="btn" href="#" data-package="Admin Ongoing Support - $570/month">Choose Ongoing Support</a>
+            </article>
+
+          </div>
+        </div>
 
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- TERMS -->
-  <section class="section terms-section">
-    <div class="container">
+    <!-- ADD-ON SERVICES -->
+    <section class="addons-wrap" id="addons">
+      <div class="container">
 
-      <div class="center">
-        <p class="eyebrow">Before Booking</p>
-        <h2>Package Terms</h2>
-        <p class="section-intro">
-          Please review the following conditions before selecting a package.
+        <div class="section-heading">
+          <span class="eyebrow">Flexible Options</span>
+          <h2>Optional Add-On Services</h2>
+          <p>Add a specialized task to an existing package or request it as a separate project.</p>
+        </div>
+
+        <div class="addons-grid">
+
+          <div class="addon-group">
+            <h3>Digital and Creative</h3>
+            <div class="addon"><span>WordPress or Wix website updates</span><strong>From $60/project</strong></div>
+            <div class="addon"><span>Social media scheduling</span><strong>From $120/month</strong></div>
+            <div class="addon"><span>Canva graphics</span><strong>From $15/design</strong></div>
+            <div class="addon"><span>Basic video editing</span><strong>From $35/video</strong></div>
+          </div>
+
+          <div class="addon-group">
+            <h3>SEO and Content</h3>
+            <div class="addon"><span>SEO blog writing</span><strong>From $60/article</strong></div>
+            <div class="addon"><span>Keyword research</span><strong>From $75/project</strong></div>
+            <div class="addon"><span>Competitor analysis</span><strong>From $75/project</strong></div>
+            <div class="addon"><span>Custom spreadsheet or tracker</span><strong>From $75/project</strong></div>
+          </div>
+
+          <div class="addon-group">
+            <h3>Construction Support</h3>
+            <div class="addon"><span>Construction quantity takeoff</span><strong>From $75/project</strong></div>
+            <div class="addon"><span>Cost estimate preparation</span><strong>From $100/project</strong></div>
+            <div class="addon"><span>Vendor quotation comparison</span><strong>From $50/project</strong></div>
+            <div class="addon"><span>Bid documentation support</span><strong>From $75/project</strong></div>
+          </div>
+
+        </div>
+
+        <p class="note">
+          Add-on prices are starting rates. Final quotations depend on
+          the scope, volume, complexity, and information provided.
         </p>
+
       </div>
+    </section>
 
-      <div class="terms-content">
-        <ul>
-          <li>
-            Monthly hour allowances refer to the total number of hours
-            available for the calendar month, not a weekly allowance.
-          </li>
-          <li>
-            Monthly packages are billed in advance.
-          </li>
-          <li>
-            Unused hours do not roll over to the following month.
-          </li>
-          <li>
-            Additional hours are subject to availability and prior agreement.
-          </li>
-          <li>
-            Tasks outside the agreed scope will be quoted separately.
-          </li>
-          <li>
-            Project-based prices are starting rates. The final price will
-            depend on the confirmed scope and requirements.
-          </li>
-          <li>
-            SEO and content deliverables will be agreed upon before work begins.
-            These packages are deliverable-based and do not include a monthly
-            hour allowance.
-          </li>
-          <li>
-            The client is responsible for providing the necessary instructions,
-            materials, access, and approvals.
-          </li>
-          <li>
-            Construction quantity takeoffs are limited to the agreed drawings,
-            specifications, and trades. Final review and approval remain the
-            client's responsibility.
-          </li>
-          <li>
-            The scope and schedule of work will be confirmed before the
-            commencement of services.
-          </li>
-        </ul>
+    <!-- HOW IT WORKS -->
+    <section id="how-it-works">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">Getting Started</span>
+          <h2>How It Works</h2>
+          <p>A simple process from your first inquiry to the start of the work.</p>
+        </div>
+
+        <div class="how-grid">
+          <div class="step">
+            <div class="step-num">1</div>
+            <h3>Send an Inquiry</h3>
+            <p>Share your business needs, tasks, and preferred timeline.</p>
+          </div>
+
+          <div class="step">
+            <div class="step-num">2</div>
+            <h3>Discuss Your Needs</h3>
+            <p>Confirm the tasks, priorities, schedule, and required access.</p>
+          </div>
+
+          <div class="step">
+            <div class="step-num">3</div>
+            <h3>Receive a Quote</h3>
+            <p>Review the proposed scope, pricing, and working arrangement.</p>
+          </div>
+
+          <div class="step">
+            <div class="step-num">4</div>
+            <h3>Approve and Start</h3>
+            <p>Once the agreement is confirmed, work can begin.</p>
+          </div>
+        </div>
+
       </div>
+    </section>
 
-    </div>
-  </section>
+    <!-- PACKAGE TERMS -->
+    <section id="terms">
+      <div class="container">
 
-  <!-- FINAL CTA -->
-  <section class="final-cta">
-    <div class="container">
-      <p class="eyebrow">Let's Work Together</p>
-      <h2>Need a Different Arrangement?</h2>
-      <p>
-        If you are unsure which package fits your needs, send an inquiry.
-        Share the tasks you need help with and the support arrangement you have in mind.
-      </p>
+        <div class="section-heading">
+          <span class="eyebrow">Before Booking</span>
+          <h2>Package Terms</h2>
+          <p>Please review the basic terms that apply to service engagements.</p>
+        </div>
 
-      <a href="#" class="button" id="contact-link">Request a Quote</a>
-    </div>
-  </section>
+        <div class="terms">
+          <h3>What to Expect</h3>
+          <ul>
+            <li>All included hours are the total working hours for the calendar month, not weekly hours.</li>
+            <li>Monthly packages are billed in advance and renew monthly based on the agreed arrangement.</li>
+            <li>Unused monthly hours do not roll over to the following month.</li>
+            <li>Additional hours are subject to availability and will be quoted or billed separately.</li>
+            <li>Only the tasks and deliverables listed in the agreed package are included. Out-of-scope work may require a separate quotation.</li>
+            <li>Working schedules, priorities, deadlines, and deliverables will be confirmed before work begins.</li>
+            <li>Project-based prices are starting rates. Final pricing depends on complexity, volume, and requirements.</li>
+            <li>For SEO and content work, article length, keyword scope, number of pages, publishing responsibilities, and revision limits will be confirmed in writing.</li>
+            <li>For social media scheduling and creative add-ons, the number of platforms, posts or assets, and included revisions will be agreed before work begins.</li>
+            <li>Construction takeoffs and estimating support are limited to the drawings, specifications, trades, and breakdowns agreed in the quotation. Final review and approval remain the client's responsibility.</li>
+            <li>The client is responsible for providing the instructions, materials, access, and approvals needed to complete the work.</li>
+          </ul>
+        </div>
 
-  <!-- FOOTER -->
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <div class="cta">
+          <div>
+            <h2>Ready to Get Started?</h2>
+            <p>
+              Tell me what support your business needs. I can help you
+              choose a suitable package or prepare a custom quote.
+            </p>
+          </div>
+
+          <a class="btn" id="contact-link" href="#">
+            Request a Quote
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
   <footer>
-    <p>© <span id="current-year"></span> OneWin VA. All rights reserved.</p>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> OneWin VA. All rights reserved.</span>
+      <span>
+        <a href="mailto:clapanowinmarie.180182@gmail.com">Email OneWin VA</a>
+        ·
+        <a href="index.html">Back to Home</a>
+      </span>
+      <span>Your Goals. My Support.</span>
+    </div>
   </footer>
 
-  <!-- EMAIL INQUIRY FUNCTION -->
   <script>
+    // Automatically update the copyright year.
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // OneWin VA email address.
     const emailAddress = "clapanowinmarie.180182@gmail.com";
 
+    // Creates the email inquiry for the selected package or general inquiry.
     function openEmailInquiry(packageName) {
-      const selectedPackage = packageName || "Custom Service Inquiry";
-
       const subject = packageName
         ? `OWVA Service Inquiry: ${packageName}`
         : "OWVA General Service Inquiry";
 
+      const selectedPackage = packageName
+        ? packageName
+        : "I would like to discuss your available services and request a quotation.";
+
       const body = `Hello OneWin VA,
 
-I would like to inquire about your services.
+I am interested in your services.
 
-Selected Package: ${selectedPackage}
+Selected Package or Service:
+${selectedPackage}
+
+Please let me know the next steps and any additional information you need from me.
 
 Business Name:
 Website:
@@ -1076,20 +1026,21 @@ Thank you.`;
       window.location.href = mailtoLink;
     }
 
-    document.querySelectorAll(".package-button").forEach((button) => {
-      button.addEventListener("click", function () {
+    // Apply email inquiry function to every package button.
+    document.querySelectorAll("[data-package]").forEach((button) => {
+      button.addEventListener("click", function(event) {
+        event.preventDefault();
+
         const packageName = this.getAttribute("data-package");
         openEmailInquiry(packageName);
       });
     });
 
-    document.getElementById("contact-link").addEventListener("click", function (event) {
+    // Apply email inquiry function to the general Request a Quote button.
+    document.getElementById("contact-link").addEventListener("click", function(event) {
       event.preventDefault();
       openEmailInquiry("");
     });
-
-    document.getElementById("current-year").textContent =
-      new Date().getFullYear();
   </script>
 
 </body>
